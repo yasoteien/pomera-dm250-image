@@ -1,40 +1,40 @@
-# 中身の出どころとライセンス（NOTICE）
+# 中身の出典とライセンス（NOTICE）
 
-このイメージ（`pomera-dm250-trixie-<版>.img.xz`）に入っている物の出どころです。英語の要約は最後にあります。
+このイメージ（`pomera-dm250-trixie-<版>.img.xz`）に入っている物の出典です。英語の要約は最後にあります。
 
-## 1. Debian の包み
+## 1. Debian のパッケージ
 
-- rootfs の包みは、Debian 13（trixie、armhf）の公式の置き場（trixie・trixie-updates・trixie-security の `main` と `non-free-firmware`）から入れた物で、中身は変えていません。
-- 入っている包みと版は、イメージの中で `dpkg-query -W` を打つと出ます。それぞれのライセンスは、イメージの中の `/usr/share/doc/<包みの名前>/copyright` にあります。
-- ソース: Debian の置き場（`apt-get source <包みの名前>`）、または同じ版を https://snapshot.debian.org/ から取れます。
+- rootfs のパッケージは、Debian 13（trixie、armhf）の公式リポジトリ（trixie・trixie-updates・trixie-security の `main` と `non-free-firmware`）からインストールした物で、中身は変えていません。
+- 入っているパッケージとバージョンは、イメージの中で `dpkg-query -W` で確認できます。それぞれのライセンスは、イメージの中の `/usr/share/doc/<パッケージ名>/copyright` にあります。
+- ソース: Debian のリポジトリから `apt-get source <パッケージ名>` で取得できます。同じバージョンは https://snapshot.debian.org/ からも取得できます。
 
-## 2. 自前のカーネルと U-Boot
+## 2. 独自のカーネルと U-Boot
 
-- Linux カーネル 6.18.64（Linux 6.18 LTS ＋ DM250 用のパッチ）、デバイスツリー（RSCE）、U-Boot、`pomera-kernel-tools` のソースは https://github.com/yasoteien/pomera-kernel にあります。以後の更新は、apt の置き場（https://yasoteien.github.io/pomera-kernel-apt/ ）から入ります。
-- ライセンス: カーネルとパッチは GPL-2.0、U-Boot は GPL-2.0+、台本は GPL-2.0-or-later。詳しくは pomera-kernel の README と LICENSE、デバイスツリーの出どころも同じ README にあります。
+- Linux カーネル 7.3.8（Linux 7.3 ＋ DM250 用のパッチ）、デバイスツリー（RSCE）、U-Boot、`pomera-kernel-tools` のソースは https://github.com/yasoteien/pomera-kernel にあります。以後の更新は、apt リポジトリ（https://yasoteien.github.io/pomera-kernel-apt/ ）から入ります。
+- ライセンス: カーネルとパッチは GPL-2.0、U-Boot は GPL-2.0+、スクリプトは GPL-2.0-or-later。詳しくは pomera-kernel の README と LICENSE を参照してください。デバイスツリーの出典も同じ README にあります。
 
 ## 3. FDTP
 
-- FDTP 1.18 は https://github.com/yasoteien/fdtp の公開の Release の armhf の .deb を、sha256 で照らしてそのまま入れています。ソースとライセンスはそのリポジトリと、イメージの中の `/usr/share/doc/fdtp/copyright` にあります。
-- その .deb に入っている `fdtp-dict`（純正の電子辞書を読む道具）は、ソースを公開していないバイナリです。FDTP の本体とは別のプログラムで、ライセンスも別です（同じ copyright のファイルに書いています）。
+- FDTP 1.18 は https://github.com/yasoteien/fdtp の公開 Release の armhf 用 .deb を、sha256 で照合してそのままインストールしています。ソースとライセンスはそのリポジトリと、イメージの中の `/usr/share/doc/fdtp/copyright` にあります。
+- その .deb に入っている `fdtp-dict`（純正の電子辞書を読むツール）は、ソースを公開していないバイナリです。FDTP の本体とは別のプログラムで、ライセンスも別です（同じ copyright のファイルに書いています）。
 
 ## 4. Wi-Fi と Bluetooth のファームウェア
 
-- Wi-Fi の本体のファームウェアは Debian の `firmware-brcm80211`（non-free-firmware）です。
-- 基板の NVRAM（`brcmfmac43430-sdio.txt`）と Bluetooth の HCD（`BCM43430A1.hcd`）は、Armbian の firmware（https://github.com/armbian/firmware 、commit 2a9e1c19460401443267926181191d57e3ff175d）から取り、sha256 で照らして置いています。出どころと sha256 はイメージの中の `/usr/share/doc/pomera-image-firmware/NOTICE` にあります。
+- Wi-Fi 本体のファームウェアは Debian の `firmware-brcm80211`（non-free-firmware）です。
+- 基板の NVRAM（`brcmfmac43430-sdio.txt`）と Bluetooth の HCD（`BCM43430A1.hcd`）は、Armbian の firmware（https://github.com/armbian/firmware 、commit 2a9e1c19460401443267926181191d57e3ff175d）から取り、sha256 で照合して置いています。入手元と sha256 はイメージの中の `/usr/share/doc/pomera-image-firmware/NOTICE` にあります。
 
-## 5. SD カードの頭の起動の部品
+## 5. SD カード先頭のブートローダー
 
-SD カードのセクタ 64 から（69632 バイト、セクタ 64〜199）に、Rockchip の DRAM の初期化と miniloader（8MiB に置いた U-Boot を読む物）を置いています。Rockchip が公開している rockchip-linux/rkbin の部品を、U-Boot の `mkimage -n rk3128 -T rksd` で組んだ物です。ほかで配られているイメージの部品は使っていません。
+SD カードのセクタ 64〜199（69632 バイト）に、Rockchip の DRAM 初期化バイナリと miniloader（8MiB に置いた U-Boot を読む物）を配置しています。Rockchip が公開している rockchip-linux/rkbin のコンポーネントを、U-Boot の `mkimage -n rk3128 -T rksd` で組んだ物です。ほかで配布されているイメージのコンポーネントは使っていません。
 
-| 部品 | rkbin の中の場所 | sha256 |
+| コンポーネント | rkbin の中の場所 | sha256 |
 |---|---|---|
 | DDR の初期化 | `bin/rk31/RK3128_DDR_300M_V2.04.bin` | 0251159c…（全桁: 0251159cdbec4b2ece18f78954e9418829d9d79d46d084c542bdbe3e74869b3b） |
 | miniloader | `bin/rk31/rk312xminiloaderall.bin` | 18969550…（全桁: 18969550f479d99aeac85084da4df6f3fd1dcdfee5b63c7058ccd5a3af15eb9b） |
 | 組んだ物（セクタ 64〜199） | — | f41b3ee5…（全桁: f41b3ee590360499321991a5fbef850d70b96e6d6d71a1b4a9f2cfde416a89e3） |
 
-- 出どころ: https://github.com/rockchip-linux/rkbin の commit 97bcee07（2015-05-15、`RKBOOT/RK3128MINIALL.ini` の VERSION 2.20 が指す物）。
-- rkbin の LICENSE の要点: 使う・写す・配る事を許し、逆コンパイル等と、著作権の表示を消す事を禁じています。この LICENSE が rkbin に入ったのは 2023-07-17 で、上の 2 つの部品はそれより前に木から消えているため、文面が及ぶかは分かりません（部品は今も rkbin の公開の履歴から取れます）。
+- 入手元: https://github.com/rockchip-linux/rkbin の commit 97bcee07（2015-05-15、`RKBOOT/RK3128MINIALL.ini` の VERSION 2.20 が指す物）。
+- rkbin の LICENSE の要点: 使用・複製・配布を許し、逆コンパイル等と、著作権の表示を消す事を禁じています。この LICENSE が rkbin に入ったのは 2023-07-17 で、上の 2 つのコンポーネントはそれより前にリポジトリのツリーから削除されているため、本ライセンスが適用されるかは不明です（コンポーネントは今も rkbin の公開リポジトリの履歴から入手できます）。
 - rkbin の LICENSE の全文:
 
 ```text
@@ -62,12 +62,22 @@ code from the Software;
 contained in the Software.
 ```
 
-（2026-11-23 に https://github.com/rockchip-linux/rkbin の LICENSE から写した物）
+（2026-11-23 に https://github.com/rockchip-linux/rkbin の LICENSE をそのまま載せた物）
 
 
-## 6. このイメージの自前の台本と設定
+## 6. おまけ（pomera-extras）
 
-最初の起動の台本（区画を広げる・利用者と Wi-Fi の設定・内蔵メモリと辞書を当てる）、`pomera-ssh`、`pomera-dpkg-recover`、ログインの案内、設定のファイルは、yasoteien が書いた物で、GPL-2.0-or-later です。イメージの中の台本そのものがソースです（多くのファイルの頭に SPDX の行があります）。
+- `/opt/rmp-jukebox`（Retro MIDI Player の Pomera 版）と `/opt/tenmaho`（転生魔法少女は忙しい 第2章・第3章の試作版。実行ファイル・シナリオ・絵・曲・声）は、yasoteien の著作物です。ソースは含みません。**この SD イメージの一部としてだけ配布します。イメージの外での再配布はお断りします。** 曲は Google の Lyria、声は Irodori-TTS（モデルは MIT）で作り、編集した物です。
+- tenmaho の実行ファイルは Rust の crate を静的リンクしています。各 crate のライセンスとライセンス本文は `/usr/share/doc/pomera-extras/rust-crates/` にあります（MIT・Apache-2.0・Zlib・0BSD のいずれか）。
+- 詳しくは `/usr/share/doc/pomera-extras/copyright` を見てください。
+
+## 7. Mozc のキー割り当て
+
+- ユーザーの Mozc の初期設定（`/etc/skel/.config/mozc/config1.db`）は、Mozc 2.29.5160.102 の `ms-ime.tsv`（Copyright 2010-2018 Google Inc.、BSD 3-Clause）に、Ctrl+Space による IME オン/オフを追加した割り当てになっています。Mozc の著作権表示とライセンス本文は `/usr/share/doc/mozc-data/copyright` 等にあります。
+
+## 8. このイメージ独自のスクリプトと設定
+
+初回起動のスクリプト（パーティション拡張・ユーザーと Wi-Fi の設定・内蔵メモリと辞書の設定）、`pomera-ssh`、`pomera-dpkg-recover`、ログインの案内、設定ファイルは、yasoteien が書いた物で、GPL-2.0-or-later です。イメージの中のスクリプトそのものがソースです（多くのファイルの先頭に SPDX の行があります）。
 
 ---
 
@@ -75,6 +85,8 @@ contained in the Software.
 
 - Debian packages: unmodified Debian 13 (trixie, armhf) packages from the official archive (`main`, `non-free-firmware`). List them with `dpkg-query -W`; licenses are in `/usr/share/doc/<package>/copyright`; sources via `apt-get source` or https://snapshot.debian.org/.
 - Kernel, device tree, U-Boot, pomera-kernel-tools: sources at https://github.com/yasoteien/pomera-kernel (GPL-2.0 / GPL-2.0+ / GPL-2.0-or-later); later updates come from its apt repository.
+- Extras (pomera-extras: rmp-jukebox and the tenmaho prototype games) are yasoteien's own binaries and assets, without source, distributed only as part of this SD image (no redistribution outside the image). Rust crate licenses are in `/usr/share/doc/pomera-extras/rust-crates/`.
+- The Mozc keymap template in `/etc/skel` is based on Mozc 2.29 `ms-ime.tsv` (Google, BSD 3-Clause) with Ctrl+Space added.
 - FDTP 1.18: the public armhf .deb from https://github.com/yasoteien/fdtp, installed unchanged (checked by sha256). It includes `fdtp-dict`, a separate binary whose source is not published.
 - Wi-Fi NVRAM and Bluetooth HCD: from Armbian firmware (commit 2a9e1c19460401443267926181191d57e3ff175d); see `/usr/share/doc/pomera-image-firmware/NOTICE` in the image.
 - Boot parts at sector 64: `RK3128_DDR_300M_V2.04.bin` and `rk312xminiloaderall.bin` from rockchip-linux/rkbin commit 97bcee07, packed with U-Boot `mkimage -n rk3128 -T rksd`. Hashes and the rkbin LICENSE are in section 5 above.

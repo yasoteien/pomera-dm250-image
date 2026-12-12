@@ -1,30 +1,64 @@
-# 変更の記録
+# 変更履歴
 
-この記録は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) の形で書きます。版は公開の日付（`YYYY.MM.DD`、同じ日の出し直しは `.1`）です。
+この変更履歴は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) の形で書きます。バージョンは公開の日付（`YYYY.MM.DD`、同じ日の再リリースは `.1`）です。
 
-**試験版です。無保証で、使うのは自己責任です。** キングジム、および ichinomoto 氏が ekesete.net で公開されている DM250 用 Debian 13 イメージとは関係のない、非公式の物です（README の「免責」）。
+**テスト版です。無保証で、使うのは自己責任です。** キングジム、および ichinomoto 氏が ekesete.net で公開されている DM250 用 Debian 13 イメージとは関係のない、非公式の物です（README の「免責」）。
+
+## [2026.12.12] - 2026-12-12
+
+**Linux 7.3 へ移行し、おまけ（MIDI プレーヤーとゲーム）を追加したリリースです。** 実機で見つけた日本語入力などの不具合も修正しました。
+
+### 変更
+
+- **カーネルを Linux 7.3.8（pomera-kernel 2026.12.12）にしました。** 7.3 は次の LTS（長期サポート）になる予定の系統です。6.18 のイメージを使っている場合も、`sudo apt update && sudo apt upgrade` で 7.3 へ更新されます。
+- **おまけを 3 つ追加しました**（`/opt` に置き、apt リポジトリには無く、この SD イメージにだけ入っています）:
+  - `rmp-jukebox`: Retro MIDI Player の Pomera 版。USB でつないだ外部の MIDI 音源で、MIDI・RCP などの曲を再生します。コンソールでも X でも動き、X ではメニューの「マルチメディア」から起動できます。
+  - `tenmaho2`・`tenmaho3`: 「転生魔法少女は忙しい」の第2章（縦スクロールのシューティング）・第3章（麻雀）の試作版。コンソールで動きます（X の上では動きません）。
+- XFCE のパネルに電池の表示（電源管理）を追加しました（右上）。
+
+### 修正
+
+- **X（XFCE）で日本語を入力できない不具合を修正しました。** ibus を X のアプリと連携させるパッケージ（ibus-gtk3・im-config）が入っていなかったためです。**X とコンソールのどちらも、半角/全角と Ctrl+Space で日本語入力を切り替えられます。**
+- コンソール（fbterm）で、半角/全角キーで日本語入力を切り替えられない不具合を修正しました。
+- XFCE を起動すると、電源状態を管理するサービス（upower）を起動できない不具合を修正しました。
+- 一般ユーザーで `ping` を実行できない不具合を修正しました。また、iPhone の USB テザリングに必要なパッケージ（usbmuxd）が入っていなかったので追加しました。
+
+### 前のバージョン（2026.11.23・2026.11.28）を使っている人へ
+
+- **このバージョンでの再書き込みを推奨します**（再書き込みする前に、ホームディレクトリの文書のバックアップを取ってください）。
+- 再書き込みしなくても、カーネルは `sudo apt update && sudo apt upgrade` で 7.3 へ更新され、上の「修正」は次のコマンドで適用できます（おまけはイメージだけなので入りません）:
+  `sudo apt update && sudo apt install pomera-image-fixes`
+  Mozc の切替キー（Ctrl+Space）は、次のログインの時に自動で追加されます（Mozc のキー設定を自分で変えている場合は追加しません）。
+
+### English
+
+- **Kernel Linux 7.3.8** (pomera-kernel 2026.12.12; 7.3 is expected to be the next LTS). Users of the 6.18 images move to 7.3 with `sudo apt update && sudo apt upgrade`.
+- **Extras** (in `/opt`, only in this image, not in the apt repository): `rmp-jukebox` (Retro MIDI Player for the Pomera; plays MIDI/RCP songs on an external USB MIDI module; console or X, in the XFCE menu under Multimedia), and `tenmaho2`/`tenmaho3` (prototype games, console only).
+- XFCE panel: battery indicator.
+- Fixed: Japanese input in X (ibus-gtk3 and im-config were missing); Hankaku/Zenkaku in the console; upower failing in XFCE; `ping` for normal users; usbmuxd for iPhone USB tethering. Both Hankaku/Zenkaku and Ctrl+Space toggle Japanese input in X and in the console.
+- Users of 2026.11.23/2026.11.28: rewriting the card with this image is recommended. Without rewriting, the kernel updates via apt and the fixes install with `sudo apt update && sudo apt install pomera-image-fixes` (the extras are image-only).
 
 ## [2026.11.28] - 2026-11-28
 
-**お詫びと修正の版です。** 2026.11.23 の版には、次の不具合がありました。ご迷惑をおかけし、申し訳ありません。
+**お詫びと修正のリリースです。** 2026.11.23 版には、次の不具合がありました。ご迷惑をおかけし、申し訳ありません。
 
-### 直した事
+### 修正
 
-- **XFCE が起動しませんでした。** `startx` が「Cannot run in framebuffer mode」で止まっていました。DM250 には画面用（rockchip-drm）と GPU 用（lima）の 2 つの DRM があり、X の設定で画面の方を指していなかったためです。`/etc/X11/xorg.conf.d/20-pomera-modesetting.conf` に `Option "kmsdev" "/dev/dri/card0"` を足しました。
-- **XFCE でのログインの知らせの窓が文字化けしていました。** 窓（xmessage）は日本語を表示できないため、英語で出すようにしました（端末での知らせは今までどおり日本語）。
-- ログインのたびに journal に出ていた fluidsynth の起動の失敗を止めました（`fluidsynth.service` の利用者単位を mask。音には関係しません）。
+- **XFCE を起動できない不具合を修正しました。** `startx` が「Cannot run in framebuffer mode」で止まっていました。DM250 には画面用（rockchip-drm）と GPU 用（lima）の 2 つの DRM があり、X の設定で画面の方を指していなかったためです。`/etc/X11/xorg.conf.d/20-pomera-modesetting.conf` に `Option "kmsdev" "/dev/dri/card0"` を追加しました。
+- **XFCE でのログイン時の通知ウィンドウが文字化けして読めない不具合を修正しました。** ウィンドウ（xmessage）は日本語を表示できないため、英語で出すようにしました（端末での通知は今までどおり日本語）。
+- ログインのたびに fluidsynth を起動できず、journal に失敗が記録される不具合を修正しました（`fluidsynth.service` のユーザーユニットを mask。音には関係しません）。
 
-### 変えた事
+### 変更
 
 - **普段の swap を、SD カードからメモリを圧縮する zram（384MB、lzo-rle）に変えました。** SD カードへの swap は極端に遅く、メモリが足りなくなると本体が固まる事がありました。zram では、メモリが足りなくなっても動きが大きくは落ちません。それでも足りない時は、固まる代わりにアプリが閉じられます。
-- SD カードの末尾の swap（1GiB）は、hibernate の写しを書く時だけ使うようにしました（普段は使いません）。
+- SD カードの末尾の swap（1GiB）は、hibernate のイメージを書く時だけ使うようにしました（普段は使いません）。
 - カーネルを 6.18.65（pomera-kernel 2026.11.24.1）にしました。
 
-### 2026.11.23 の版を使っている方へ
+### 2026.11.23 版を使っている人へ
 
-- 焼き直さなくても、X だけなら次の 1 行で直ります（端末で流してから `startx`）:
+- 再書き込みしなくても、X だけなら次の 1 行で直ります（端末で実行してから `startx`）:
   `printf 'Section "Device"\n\tIdentifier "pomera-drm"\n\tDriver "modesetting"\n\tOption "kmsdev" "/dev/dri/card0"\nEndSection\n' | sudo tee /etc/X11/xorg.conf.d/20-pomera-modesetting.conf`
-- zram などほかの変更は、この版を焼き直すと入ります。
+- zram などほかの変更は、このバージョンで再書き込みすると入ります。
 
 ### English
 
@@ -36,18 +70,18 @@
 
 ## [2026.11.23] - 2026-11-23
 
-最初の公開です。**8GB 以上の SD カードが必要です。** 焼き方・最初の起動・確かめ方は README を見てください。
+最初の公開です。**8GB 以上の SD カードが必要です。** 書き込み方法・初回起動・検証方法は README を見てください。
 
 ### 中身
 
 - Debian 13（trixie、armhf）。日本語の表示と入力（ja_JP.UTF-8・日本語のフォント・Mozc・DM250 の JIS 配列）、XFCE。
-- 自前で組んだ Linux カーネル 6.18.64 と U-Boot（yasoteien/pomera-kernel）。以後の更新は `sudo apt update && sudo apt full-upgrade` で入ります。
-- FDTP 1.18（おすすめの設定を当てた状態）。
-- 最初の起動で、利用者の名前・パスワード・Wi-Fi を聞きます（共通のパスワードはありません）。`/` を SD カードいっぱいまで広げ、swap 1GiB を作ります。
+- 独自にビルドした Linux カーネル 6.18.64 と U-Boot（yasoteien/pomera-kernel）。以後の更新は `sudo apt update && sudo apt full-upgrade` で入ります。
+- FDTP 1.18（おすすめの設定を適用した状態）。
+- 初回起動で、ユーザー名・パスワード・Wi-Fi を聞きます（共通のパスワードはありません）。`/` パーティションを SD カードいっぱいまで拡張し、swap 1GiB を作ります。
 - 日本版 DM250 では、本体の内蔵メモリを読み取り専用で見られるようにし、純正の辞書と ATOK の固有名詞を Mozc に取り込みます（自動）。
-- ssh は既定で閉じています（`pomera-ssh on` で開く）。自動の更新はせず、ログインの時に安全の更新の件数を知らせます。
+- ssh は既定で無効です（`pomera-ssh on` で有効にする）。自動更新はせず、ログインの時にセキュリティ更新の件数を通知します。
 
-### 既知の事
+### 既知の問題・注意事項
 
 - Wi-Fi は nmtui で設定します（Tab と矢印キーで動きます）。DM250 の Wi-Fi は 2.4GHz だけです。
 
