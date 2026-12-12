@@ -123,6 +123,19 @@ sudo sh /usr/share/fdtp/pomera/pomera_mount_internal.sh persist
 - **Hibernate from the XFCE log-out dialog or with `systemctl hibernate`.** The memory is written to the swap at the end of the SD card and the power goes off; powering on restores the session. Use it to pause your work without draining the battery.
 - When memory is almost full, hibernation can fail. The power then stays on and you return to where you were.
 
+### Muhenkan key combinations
+
+The DM250 keyboard has no PageUp, PageDown, Home or End keys. Hold the Muhenkan key and press:
+
+| Keys | Action |
+|---|---|
+| Muhenkan + Up | PageUp |
+| Muhenkan + Down | PageDown |
+| Muhenkan + Left | Home |
+| Muhenkan + Right | End |
+| Muhenkan + F1 | Dim the screen |
+| Muhenkan + F2 | Brighten the screen |
+
 ### Memory and swap
 
 The DM250 has 1 GB of RAM. The everyday swap is zram (384 MB, lzo-rle), which compresses part of the memory; in effect it adds roughly 200 MB of memory.
