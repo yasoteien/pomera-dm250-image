@@ -7,7 +7,7 @@ The Japanese README ([README.md](README.md)) is the authoritative version.
 - Contents: Debian 13 (trixie, armhf), a self-built Linux kernel 7.3.8 (Linux 7.3 plus DM250 patches) and U-Boot, Japanese display and input (ja_JP.UTF-8, Japanese fonts, Mozc, the DM250 JIS keyboard layout; Hankaku/Zenkaku and Ctrl+Space toggle input in both X and the console), XFCE, and FDTP 1.18 (a writing tool, with the recommended settings applied).
 - Extras: `rmp-jukebox` (a player for MIDI/RCP songs on an external USB MIDI sound module) and `tenmaho2`/`tenmaho3` (prototype games). They are only in this SD image (see "Extras").
 - **For the Japanese DM250 only.** Do not use it on the DM250US or the DM200.
-- Nothing is written to the internal memory (eMMC). Remove the SD card and the DM250 boots its stock software.
+- By default, nothing is written to the internal memory (eMMC); only when you make it read-write is the documents area written to (see "Making the internal documents read-write" below). Remove the SD card and the DM250 boots its stock software.
 - This is a test release. Read the disclaimer below first.
 
 Version: 2026.12.12 (Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.12 )
@@ -91,7 +91,26 @@ Do the first boot on a Wi-Fi network you trust and choose a strong password. Aft
 After the user is made on the first boot, the documents in the internal memory are mounted **read-only**, and the built-in dictionary and ATOK proper nouns are imported into Mozc (automatically, without asking). This is done only after confirming that the machine is a Japanese DM250; otherwise nothing is done and a notice appears at login.
 
 - After the import, the SD card holds a copy of the ATOK proper nouns (in the Mozc dictionary). **Do not give copies of that SD card to others.**
-- Nothing is written to the internal memory.
+- By default, nothing is written to the internal memory.
+
+#### Making the internal documents read-write
+
+They are read-only by default. Made read-write, documents edited in Debian can be opened in the stock software. To switch, run the command below while no application has a file in the internal memory open. It takes effect at once and stays so on later boots.
+
+```
+sudo sh /usr/share/fdtp/pomera/pomera_mount_internal.sh persist rw
+```
+
+- If the power goes off or the DM250 freezes while a file is being written, that file can be damaged. Back up important documents first.
+- Only when the boot finds the mark of an unfinished earlier write is `fsck.fat -n` run. Nothing is repaired automatically. If a problem is found, the documents are mounted read-only and a notice appears at login.
+
+To go back to read-only, run the command below, again while no file in the internal memory is open.
+
+```
+sudo sh /usr/share/fdtp/pomera/pomera_mount_internal.sh persist
+```
+
+`sudo fdtp-pomera-setup` can change this too, but it also asks about Wi-Fi power saving, the dictionaries and other settings, and a wrong answer changes them from the initial state. To change only the internal memory, use the commands above.
 
 ## Extras
 
