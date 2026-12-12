@@ -4,6 +4,32 @@
 
 **テスト版です。無保証で、使うのは自己責任です。** キングジム、および ichinomoto 氏が ekesete.net で公開されている DM250 用 Debian 13 イメージとは関係のない、非公式の物です（README の「免責」）。
 
+## [2026.12.12.1] - 2026-12-12
+
+**2026.12.12 版の不具合を修正したリリースです。** カーネル（7.3.8）、FDTP、おまけは 2026.12.12 版と同じです。
+
+### 修正
+
+- 無変換キーを単独で押しても、何も入力されない不具合を修正しました。単独で押した時は無変換キーとして動作し、ほかのキーと組み合わせた時は PageUp・Home などになります。
+- SD カードの FAT パーティションのマウントポイント（`/mnt/sd`）がなく、`sudo mount /mnt/sd` が失敗する不具合を修正しました。
+- GPU がサスペンドするまでの時間を 0.2 秒から 15 分に変更しました。FDTP の応答が止まるのを防ぎ、システム情報（Alt+i）の黄色の通知も出なくなります。
+- `rmp-jukebox`（おまけ）が MIDI の送信を高い優先度で行えるようにしました（audio グループにリアルタイム優先度を許可）。負荷がかかっても送信が遅れにくくなります。
+- 無変換キーの修正を含む pomera-kernel 2026.12.12.1（`pomera-kernel-tools` 0.11）を最初から収録しています。
+
+### 2026.12.12 版を使っている人へ
+
+- 再書き込みは必須ではありません。無変換キーの不具合は `sudo apt update && sudo apt upgrade` で修正されます。`/mnt/sd` は `sudo mkdir -p /mnt/sd` で作成できます。
+- GPU の設定と `rmp-jukebox` の優先度の設定は、再書き込みすると適用されます（再書き込みする前に、ホームディレクトリの文書のバックアップを取ってください）。
+
+### English
+
+- Fixed: Muhenkan alone typed nothing; it now types Muhenkan, and with other keys it still gives PageUp, Home and so on.
+- Fixed: the mount point `/mnt/sd` for the FAT partition was missing, so `sudo mount /mnt/sd` failed.
+- The GPU now waits 15 minutes instead of 0.2 seconds before it suspends, which keeps FDTP from stalling.
+- rmp-jukebox (extras) may send MIDI at a real-time priority (rtprio for the audio group).
+- pomera-kernel 2026.12.12.1 (`pomera-kernel-tools` 0.11) is installed from the start. The kernel (7.3.8), FDTP and the extras are the same as in 2026.12.12.
+- Users of 2026.12.12 do not need to rewrite the card: the Muhenkan fix comes with `sudo apt update && sudo apt upgrade`, and `sudo mkdir -p /mnt/sd` makes the mount point. The GPU setting and the rmp-jukebox priority come with the new image.
+
 ## [2026.12.12] - 2026-12-12
 
 **Linux 7.3 へ移行し、おまけ（MIDI プレーヤーとゲーム）を追加したリリースです。** 実機で見つけた日本語入力などの不具合も修正しました。

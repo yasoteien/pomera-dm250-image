@@ -8,7 +8,7 @@
 - 本体の内蔵メモリ（eMMC）には、既定では書き込みません（読み書き可能にした時だけ、文書の領域に書き込みます。下の「内蔵メモリの文書を読み書き可能にする」）。SD カードを抜けば、本体の純正のソフトで起動します。
 - テスト版です。下の「免責」を読んでから使ってください。
 
-バージョン: 2026.12.12（Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.12 ）
+バージョン: 2026.12.12.1（Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.12.1 ）
 
 ## 免責
 
@@ -20,21 +20,21 @@
 
 - **8GB 以上の microSD カード**（4GB のカードには書き込めません）。書き込むとカードの中身はすべて消えます。
 - SD カードを読み書きできる PC（Windows・Mac・Linux のどれか）。
-- Release の `pomera-dm250-trixie-2026.12.12.img.xz` と `SHA256SUMS`。
+- Release の `pomera-dm250-trixie-2026.12.12.1.img.xz` と `SHA256SUMS`。
 
 ## ダウンロードしたファイルを検証する（SHA-256）
 
 `SHA256SUMS` には、`.img.xz`（ダウンロードするファイル）と、それを展開した `.img` の 2 行があります。ダウンロードした `.img.xz` のハッシュ値が、`SHA256SUMS` の `.img.xz` の行と同じ事を確認してください。
 
-- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-trixie-2026.12.12.img.xz -Algorithm SHA256`
+- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-trixie-2026.12.12.1.img.xz -Algorithm SHA256`
 - Mac: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 （`--ignore-missing` は、手元に無い `.img` の行を飛ばすためです。）このバージョンのハッシュ値は次のとおりです。
 
 ```
-30ad8ddaa14e92993b5b5a7bc73c3bf9560f3f74dafff8a5728d4f935acab447  pomera-dm250-trixie-2026.12.12.img.xz
-a39bc0fd2c36902833c6e7be9d9f78970af224996c2d41916b0b1813d0a72961  pomera-dm250-trixie-2026.12.12.img
+c34e02b0f1773f5f25a4eddc04ee60bd0ccb557e42dbaf2ff32f612116663564  pomera-dm250-trixie-2026.12.12.1.img.xz
+11b3020fd73d67b89e0550c308e26b676da314d171ed4e385609c0bee0afd14c  pomera-dm250-trixie-2026.12.12.1.img
 ```
 
 ## SD カードへの書き込み方法
@@ -45,7 +45,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 1. Raspberry Pi Imager をインストールして起動します。
 2. 「デバイス」は選ばなくてかまいません（「No filtering」等のままで問題ありません）。
-3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-trixie-2026.12.12.img.xz` を選びます。
+3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-trixie-2026.12.12.1.img.xz` を選びます。
 4. 「ストレージを選ぶ」で、書き込む SD カードを選びます。**容量と名前を見て、ほかのディスクを選んでいない事を確認してください。**
 5. 「OS のカスタマイズ（設定を編集する）」が表示されたら **「いいえ」** を選びます（このイメージは初回起動でユーザー名とパスワードを設定するため、Imager の設定は使いません）。
 6. 書き込みと検証（ベリファイ）が終わったら、SD カードを取り出します。
@@ -54,7 +54,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 ```
 lsblk                          # SD カードのデバイス名（例: /dev/sdX）を容量で確認する
-xz -dc pomera-dm250-trixie-2026.12.12.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-trixie-2026.12.12.1.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### Mac で dd を使う方法
@@ -64,7 +64,7 @@ xz -dc pomera-dm250-trixie-2026.12.12.img.xz | sudo dd of=/dev/sdX bs=4M conv=fs
 ```
 diskutil list                  # SD カードのデバイス名（例: /dev/diskN）を容量で確認する
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-trixie-2026.12.12.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-trixie-2026.12.12.1.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 
@@ -153,7 +153,7 @@ sudo mkdir -p /mnt/sd
 sudo mount -o uid=$(id -u),gid=$(id -g) /mnt/sd
 ```
 
-使い終わったら、`sudo umount /mnt/sd` でアンマウントしてください。SD カードを抜く時は、電源を切ってから抜いてください。2026.12.12 版にはマウント先の `/mnt/sd` が無いため、1 行目でディレクトリを作成します（次のバージョンで直します）。
+使い終わったら、`sudo umount /mnt/sd` でアンマウントしてください。SD カードを抜く時は、電源を切ってから抜いてください。2026.12.12 版にはマウントポイントの `/mnt/sd` がないため、上のコマンドの 1 行目でディレクトリを作成します（それより新しいバージョンでは不要ですが、実行しても問題ありません）。
 
 ### コンソールの表示言語
 
