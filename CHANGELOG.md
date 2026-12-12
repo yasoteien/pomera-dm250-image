@@ -24,6 +24,10 @@
 - 一般ユーザーで `ping` を実行できない不具合を修正しました。また、iPhone の USB テザリングに必要なパッケージ（usbmuxd）が入っていなかったので追加しました。
 - 初回起動で作るユーザーを、render・lp・systemd-journal グループにも追加するようにしました。render グループに入っていないと、ssh から起動した GPU を使うプログラムがソフトウェアレンダリングになり、動作が遅くなります。
 
+### 公開後の修正
+
+- **無変換キーを単独で押しても、何も入力されない不具合がありました。** 2026-12-12 に公開した pomera-kernel 2026.12.12.1（`pomera-kernel-tools` 0.11）で直ります。`sudo apt update && sudo apt upgrade` を実行すると、単独で押した時は無変換キーとして動作し、ほかのキーと組み合わせた時は PageUp・Home などになります（`/etc/keyd/pomera.conf` を自分で変えている場合は書き換えません）。次のバージョンのイメージでは、最初から修正済みです。
+
 ### 前のバージョン（2026.11.23・2026.11.28）を使っている人へ
 
 - **このバージョンでの再書き込みを推奨します**（再書き込みする前に、ホームディレクトリの文書のバックアップを取ってください）。
@@ -39,6 +43,7 @@
 - XFCE panel: battery indicator.
 - The user made on the first boot is now also in the render, lp and systemd-journal groups (without render, GPU programs started over ssh fall back to software rendering). Users of earlier images can add them with `sudo usermod -aG render,lp,systemd-journal $USER`, then log out and back in (or reboot).
 - Fixed: Japanese input in X (ibus-gtk3 and im-config were missing); Hankaku/Zenkaku in the console; upower failing in XFCE; `ping` for normal users; usbmuxd for iPhone USB tethering. Both Hankaku/Zenkaku and Ctrl+Space toggle Japanese input in X and in the console.
+- Fixed after release: pressing the Muhenkan key alone typed nothing. pomera-kernel 2026.12.12.1 (`pomera-kernel-tools` 0.11) fixes it with `sudo apt update && sudo apt upgrade`; Muhenkan alone then types Muhenkan, and with other keys it still gives PageUp, Home and so on. The next image has it from the start.
 - Users of 2026.11.23/2026.11.28: rewriting the card with this image is recommended. Without rewriting, the kernel updates via apt and the fixes install with `sudo apt update && sudo apt install pomera-image-fixes` (the extras are image-only).
 
 ## [2026.11.28] - 2026-11-28

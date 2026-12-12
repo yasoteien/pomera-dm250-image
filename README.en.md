@@ -136,6 +136,8 @@ The DM250 keyboard has no PageUp, PageDown, Home or End keys. Hold the Muhenkan 
 | Muhenkan + F1 | Dim the screen |
 | Muhenkan + F2 | Brighten the screen |
 
+Pressed alone, Muhenkan types Muhenkan (on the 2026.12.12 image, after updating to pomera-kernel 2026.12.12.1 with `sudo apt update && sudo apt upgrade`).
+
 ### Memory and swap
 
 The DM250 has 1 GB of RAM. The everyday swap is zram (384 MB, lzo-rle), which compresses part of the memory; in effect it adds roughly 200 MB of memory.
