@@ -78,7 +78,7 @@ Insert the card into the DM250 and power on.
 
 1. It boots with its own U-Boot. On the first boot **`/` grows to fill the SD card and a 1 GiB swap partition is made at the end** (only for the hibernation image; the everyday swap is a 384 MB compressed-memory zram). This can take some tens of seconds.
 2. A Japanese screen asks for:
-   - a user name and password (**there is no shared default password**; only the one you set here works),
+   - a user name and password (**there is no shared default password**; only the one you set here works; see "Password and root" below),
    - whether to connect to Wi-Fi (nmtui opens; see "Known issues").
 3. Then the login prompt appears. After logging in, `fdtp` starts FDTP, `startx` starts XFCE, and `fbterm` starts the Japanese terminal (`startx` does not work inside `fbterm`; `exit` it first).
 
@@ -92,6 +92,8 @@ After the user is made on the first boot, the documents in the internal memory a
 
 - After the import, the SD card holds a copy of the ATOK proper nouns (in the Mozc dictionary). **Do not give copies of that SD card to others.**
 - By default, nothing is written to the internal memory.
+
+If this cannot be set up automatically, a notice appears at login. You can then set it up with `sudo fdtp-pomera-setup`; press Enter to take the default answer to each question (the defaults are this image's recommended settings).
 
 #### Making the internal documents read-write
 
@@ -111,6 +113,52 @@ sudo sh /usr/share/fdtp/pomera/pomera_mount_internal.sh persist
 ```
 
 `sudo fdtp-pomera-setup` can change this too, but it also asks about Wi-Fi power saving, the dictionaries and other settings, and a wrong answer changes them from the initial state. To change only the internal memory, use the commands above.
+
+## Tips
+
+### Power button, lid and hibernation
+
+- **A short press of the power button, or closing the lid, suspends the DM250.** Press the power button or open the lid to resume. The battery still drains slowly while suspended.
+- **Holding the power button forces the power off (emergencies only).** Unsaved documents are lost, and files can be damaged. Normally power off with `sudo poweroff` or from the XFCE log-out dialog.
+- **Hibernate from the XFCE log-out dialog or with `systemctl hibernate`.** The memory is written to the swap at the end of the SD card and the power goes off; powering on restores the session. Use it to pause your work without draining the battery.
+- When memory is almost full, hibernation can fail. The power then stays on and you return to where you were.
+
+### Memory and swap
+
+The DM250 has 1 GB of RAM. The everyday swap is zram (384 MB, lzo-rle), which compresses part of the memory; in effect it adds roughly 200 MB of memory.
+
+- Swap on the SD card was extremely slow and could freeze the machine when memory ran out. With zram, the machine does not slow down badly when memory runs short.
+- If memory still runs out, an application is closed instead of the machine freezing.
+- The 1 GiB swap at the end of the SD card is used only for hibernation.
+
+### Exchanging files with a PC (the FAT partition on the SD card)
+
+The first partition of the SD card (FAT32, 1 GiB, label POMERA) is for exchanging files with a PC; a PC sees it when you insert the card. On Debian, mount it with the commands below (it is not mounted at boot).
+
+```
+sudo mkdir -p /mnt/sd
+sudo mount -o uid=$(id -u),gid=$(id -g) /mnt/sd
+```
+
+When done, unmount it with `sudo umount /mnt/sd`, and power off before removing the SD card. The 2026.12.12 image lacks the mount point `/mnt/sd`, so the first line creates it (fixed in the next version).
+
+### Console language
+
+Right after logging in, the console cannot show Japanese, so messages are in English. Japanese is shown inside `fbterm` and in XFCE started with `startx`. In both, Hankaku/Zenkaku or Ctrl+Space toggles Japanese input (Mozc).
+
+### Password and root
+
+- The root account is locked. Use `sudo` as the user made on the first boot (it asks for your password).
+- **If you forget your password, you can neither log in nor use `sudo`.** Then write the image again. Documents in your home directory are on the Linux (ext4) partition, which Windows and macOS cannot open directly; copy them off with a Linux PC before rewriting the card.
+
+### Main software included
+
+- Writing: FDTP, vim, emacs, nkf
+- Network: NetSurf (browser), curl, wget, git, rsync, ssh, cifs-utils (Windows shares)
+- Archives: zip, unzip, unar, lhasa, bzip2
+- Terminal and CLI tools: fbterm, tmux, screen, htop, fdclone
+- XFCE: xfce4-terminal, Thunar, pavucontrol (volume), blueman (Bluetooth)
+- Audio: fluidsynth, alsa-utils
 
 ## Extras
 
@@ -141,6 +189,7 @@ Logging in as root over ssh is not allowed (`PermitRootLogin no`).
 sudo apt update && sudo apt full-upgrade
 ```
 
+- FDTP is updated by this as well, from its own apt repository (https://yasoteien.github.io/fdtp-apt/).
 - The kernel and U-Boot are updated by this from the signed apt repository of yasoteien/pomera-kernel (https://yasoteien.github.io/pomera-kernel-apt/). A new kernel is tried once on the next boot and kept if it boots normally (see https://github.com/yasoteien/pomera-kernel).
 - If the battery runs out during an update, the next boot finishes the pending package setup. If that fails, a notice at login shows how to fix it.
 

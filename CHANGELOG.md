@@ -22,6 +22,7 @@
 - コンソール（fbterm）で、半角/全角キーで日本語入力を切り替えられない不具合を修正しました。
 - XFCE を起動すると、電源状態を管理するサービス（upower）を起動できない不具合を修正しました。
 - 一般ユーザーで `ping` を実行できない不具合を修正しました。また、iPhone の USB テザリングに必要なパッケージ（usbmuxd）が入っていなかったので追加しました。
+- 初回起動で作るユーザーを、render・lp・systemd-journal グループにも追加するようにしました。render グループに入っていないと、ssh から起動した GPU を使うプログラムがソフトウェアレンダリングになり、動作が遅くなります。
 
 ### 前のバージョン（2026.11.23・2026.11.28）を使っている人へ
 
@@ -29,12 +30,14 @@
 - 再書き込みしなくても、カーネルは `sudo apt update && sudo apt upgrade` で 7.3 へ更新され、上の「修正」は次のコマンドで適用できます（おまけはイメージだけなので入りません）:
   `sudo apt update && sudo apt install pomera-image-fixes`
   Mozc の切替キー（Ctrl+Space）は、次のログインの時に自動で追加されます（Mozc のキー設定を自分で変えている場合は追加しません）。
+  render・lp・systemd-journal グループへの追加は自動では行われません。必要な場合は `sudo usermod -aG render,lp,systemd-journal $USER` を実行し、一度ログアウトしてログインし直す（または再起動する）と反映されます。
 
 ### English
 
 - **Kernel Linux 7.3.8** (pomera-kernel 2026.12.12; 7.3 is expected to be the next LTS). Users of the 6.18 images move to 7.3 with `sudo apt update && sudo apt upgrade`.
 - **Extras** (in `/opt`, only in this image, not in the apt repository): `rmp-jukebox` (Retro MIDI Player for the Pomera; plays MIDI/RCP songs on an external USB MIDI module; console or X, in the XFCE menu under Multimedia), and `tenmaho2`/`tenmaho3` (prototype games, console only).
 - XFCE panel: battery indicator.
+- The user made on the first boot is now also in the render, lp and systemd-journal groups (without render, GPU programs started over ssh fall back to software rendering). Users of earlier images can add them with `sudo usermod -aG render,lp,systemd-journal $USER`, then log out and back in (or reboot).
 - Fixed: Japanese input in X (ibus-gtk3 and im-config were missing); Hankaku/Zenkaku in the console; upower failing in XFCE; `ping` for normal users; usbmuxd for iPhone USB tethering. Both Hankaku/Zenkaku and Ctrl+Space toggle Japanese input in X and in the console.
 - Users of 2026.11.23/2026.11.28: rewriting the card with this image is recommended. Without rewriting, the kernel updates via apt and the fixes install with `sudo apt update && sudo apt install pomera-image-fixes` (the extras are image-only).
 
