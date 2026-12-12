@@ -98,7 +98,7 @@ After the user is made on the first boot, the documents in the internal memory a
 Only in this SD image (not in the apt repository; they are updated with new image releases). See `/usr/share/doc/pomera-extras/README.ja.md`.
 
 - `rmp-jukebox`: Retro MIDI Player for the Pomera. Plays MIDI/RCP songs on an external USB MIDI module (no built-in synthesizer, no network MIDI). Console or X (XFCE menu: Multimedia).
-- `tenmaho2`, `tenmaho3`: prototype games (a vertical shooter and mahjong). Console only; they draw directly to the screen and stop with "表示に失敗" under X.
+- `tenmaho2`, `tenmaho3`: prototype games (a side-scrolling shooter and mahjong). Console only; they draw directly to the screen and stop with "表示に失敗" under X.
 - The DM250 has a single USB port, so **a USB mouse can cause crackles in the sound**. Unplug the USB mouse while playing, or use a Bluetooth mouse.
 - Remove them with `sudo apt purge pomera-extras`.
 
