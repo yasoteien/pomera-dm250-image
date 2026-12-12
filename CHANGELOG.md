@@ -19,7 +19,18 @@
 ### 2026.12.12 版を使っている人へ
 
 - 再書き込みは必須ではありません。無変換キーの不具合は `sudo apt update && sudo apt upgrade` で修正されます。`/mnt/sd` は `sudo mkdir -p /mnt/sd` で作成できます。
-- GPU の設定と `rmp-jukebox` の優先度の設定は、再書き込みすると適用されます（再書き込みする前に、ホームディレクトリの文書のバックアップを取ってください）。
+- GPU と `rmp-jukebox` の優先度の設定は、イメージを書き込み直すと適用されます（事前にホームディレクトリの文書をバックアップしてください）。書き込み直さずに設定する場合は、次のコマンドを実行してから再起動してください（1 行目が GPU、2 行目が `rmp-jukebox` の優先度）。
+
+```
+echo 'ACTION=="bind", SUBSYSTEM=="platform", KERNEL=="10090000.gpu", ATTR{power/autosuspend_delay_ms}="900000"' | sudo tee /etc/udev/rules.d/91-pomera-gpu.rules
+echo '@audio - rtprio 50' | sudo tee /etc/security/limits.d/90-pomera-rtprio.conf
+```
+
+両方の設定を元に戻す場合は、次のコマンドを実行してから再起動してください（片方だけ戻す場合は、そのファイルだけを削除します）。
+
+```
+sudo rm /etc/udev/rules.d/91-pomera-gpu.rules /etc/security/limits.d/90-pomera-rtprio.conf
+```
 
 ### English
 
@@ -28,7 +39,12 @@
 - The GPU now waits 15 minutes instead of 0.2 seconds before it suspends, which keeps FDTP from stalling.
 - rmp-jukebox (extras) may send MIDI at a real-time priority (rtprio for the audio group).
 - pomera-kernel 2026.12.12.1 (`pomera-kernel-tools` 0.11) is installed from the start. The kernel (7.3.8), FDTP and the extras are the same as in 2026.12.12.
-- Users of 2026.12.12 do not need to rewrite the card: the Muhenkan fix comes with `sudo apt update && sudo apt upgrade`, and `sudo mkdir -p /mnt/sd` makes the mount point. The GPU setting and the rmp-jukebox priority come with the new image.
+- Users of 2026.12.12 do not need to rewrite the card: the Muhenkan fix comes with `sudo apt update && sudo apt upgrade`, and `sudo mkdir -p /mnt/sd` makes the mount point. The GPU setting and the rmp-jukebox priority come with the new image; to set them without rewriting, run the commands below and reboot (line 1: GPU, line 2: rmp-jukebox priority). To undo, delete the two files and reboot.
+
+```
+echo 'ACTION=="bind", SUBSYSTEM=="platform", KERNEL=="10090000.gpu", ATTR{power/autosuspend_delay_ms}="900000"' | sudo tee /etc/udev/rules.d/91-pomera-gpu.rules
+echo '@audio - rtprio 50' | sudo tee /etc/security/limits.d/90-pomera-rtprio.conf
+```
 
 ## [2026.12.12] - 2026-12-12
 

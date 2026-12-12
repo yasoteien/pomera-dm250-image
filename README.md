@@ -136,6 +136,20 @@ DM250 のキーボードには PageUp・PageDown・Home・End のキーがあり
 
 無変換キーを単独で押した時は、そのまま無変換キーとして動作します（2026.12.12 版では、`sudo apt update && sudo apt upgrade` で pomera-kernel 2026.12.12.1 に更新すると有効になります）。
 
+### GPU のサスペンドとバッテリー
+
+2026.12.12.1 版から、GPU がサスペンドするまでの時間を 0.2 秒から 15 分に変更しています。キー入力の後に FDTP の応答が止まるのを防ぐためですが、その分バッテリーの消費が増えます。DM250 で Debian を動かすと純正のソフトよりバッテリーの消費が多いため、持ちを優先したい場合は、次のコマンドを実行してから再起動してください（元の 0.2 秒に戻ります）。
+
+```
+sudo rm /etc/udev/rules.d/91-pomera-gpu.rules
+```
+
+15 分に戻す（2026.12.12 版で 15 分にする）には、次のコマンドを実行してから再起動してください。
+
+```
+echo 'ACTION=="bind", SUBSYSTEM=="platform", KERNEL=="10090000.gpu", ATTR{power/autosuspend_delay_ms}="900000"' | sudo tee /etc/udev/rules.d/91-pomera-gpu.rules
+```
+
 ### メモリと swap
 
 DM250 のメモリ（RAM）は 1GB です。このイメージでは、通常の swap にメモリの一部を圧縮する zram（384MB、lzo-rle）を採用しています。圧縮により、実質およそ 200MB 分のメモリ増に相当します。

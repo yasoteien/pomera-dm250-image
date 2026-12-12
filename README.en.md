@@ -138,6 +138,20 @@ The DM250 keyboard has no PageUp, PageDown, Home or End keys. Hold the Muhenkan 
 
 Pressed alone, Muhenkan types Muhenkan (on the 2026.12.12 image, after updating to pomera-kernel 2026.12.12.1 with `sudo apt update && sudo apt upgrade`).
 
+### GPU suspend and the battery
+
+From 2026.12.12.1, the GPU waits 15 minutes instead of 0.2 seconds before it suspends. This keeps FDTP from stalling after a key press, but uses more battery. Debian on the DM250 already uses more battery than the stock software, so if battery life matters more, go back to 0.2 seconds with the command below and reboot.
+
+```
+sudo rm /etc/udev/rules.d/91-pomera-gpu.rules
+```
+
+To set 15 minutes again (also on 2026.12.12), run the command below and reboot.
+
+```
+echo 'ACTION=="bind", SUBSYSTEM=="platform", KERNEL=="10090000.gpu", ATTR{power/autosuspend_delay_ms}="900000"' | sudo tee /etc/udev/rules.d/91-pomera-gpu.rules
+```
+
 ### Memory and swap
 
 The DM250 has 1 GB of RAM. The everyday swap is zram (384 MB, lzo-rle), which compresses part of the memory; in effect it adds roughly 200 MB of memory.
