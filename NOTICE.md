@@ -71,6 +71,12 @@ contained in the Software.
 - tenmaho の実行ファイルは Rust の crate を静的リンクしています。各 crate のライセンスとライセンス本文は `/usr/share/doc/pomera-extras/rust-crates/` にあります（MIT・Apache-2.0・Zlib・0BSD のいずれか）。
 - 詳しくは `/usr/share/doc/pomera-extras/copyright` を見てください。
 
+## 6a. X68000 エミュレータ（px68k-pomera）
+
+- `/usr/lib/px68k-pomera`（下記の `system/` を除く）・`/usr/bin/{px68k-pomera,drmhz,x68,x68-get}` は px68k-pomera（https://github.com/yasoteien/px68k-pomera ）のファイルで、ライセンスは GPL-2.0 です。ソースコードは同じリポジトリにあります。px68k-pomera に含まれる FM 音源の実装 fmgen には独自のライセンス条件があり、その README を `/usr/share/doc/px68k-pomera/fmgen-readme.txt` に原文のまま同梱しています。
+- `/usr/lib/px68k-pomera/system/` の IPL-ROM・CGROM・Human68k 3.02 は、シャープ株式会社ほか権利者各社が無償公開したソフトウェアです。利用条件は同じディレクトリの `許諾条件.txt` のとおりで、シャープ X シリーズとそのエミュレータ上でのみ利用でき、営利目的での利用は禁止されています。
+- 詳しくは `/usr/share/doc/px68k-pomera/README.md` を見てください。
+
 ## 7. Mozc のキー割り当て
 
 - ユーザーの Mozc の初期設定（`/etc/skel/.config/mozc/config1.db`）は、Mozc 2.29.5160.102 の `ms-ime.tsv`（Copyright 2010-2018 Google Inc.、BSD 3-Clause）に、Ctrl+Space による IME オン/オフを追加した割り当てになっています。Mozc の著作権表示とライセンス本文は `/usr/share/doc/mozc-data/copyright` 等にあります。
@@ -85,6 +91,7 @@ contained in the Software.
 
 - Debian packages: unmodified Debian 13 (trixie, armhf) packages from the official archive (`main`, `non-free-firmware`). List them with `dpkg-query -W`; licenses are in `/usr/share/doc/<package>/copyright`; sources via `apt-get source` or https://snapshot.debian.org/.
 - Kernel, device tree, U-Boot, pomera-kernel-tools: sources at https://github.com/yasoteien/pomera-kernel (GPL-2.0 / GPL-2.0+ / GPL-2.0-or-later); later updates come from its apt repository.
+- The X68000 emulator px68k-pomera is GPL-2.0 (source: https://github.com/yasoteien/px68k-pomera ); fmgen has its own terms. The included IPL-ROM, CGROM and Human68k 3.02 were released free of charge by Sharp and others and may be used only on Sharp X series machines and their emulators, not for commercial purposes (`/usr/lib/px68k-pomera/system/許諾条件.txt`).
 - Extras (pomera-extras: rmp-jukebox and the tenmaho prototype games) are yasoteien's own binaries and assets, without source, distributed only as part of this SD image (no redistribution outside the image). Rust crate licenses are in `/usr/share/doc/pomera-extras/rust-crates/`.
 - The Mozc keymap template in `/etc/skel` is based on Mozc 2.29 `ms-ime.tsv` (Google, BSD 3-Clause) with Ctrl+Space added.
 - FDTP 1.18: the public armhf .deb from https://github.com/yasoteien/fdtp, installed unchanged (checked by sha256). It includes `fdtp-dict`, a separate binary whose source is not published.

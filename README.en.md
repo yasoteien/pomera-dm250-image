@@ -10,7 +10,7 @@ The Japanese README ([README.md](README.md)) is the authoritative version.
 - By default, nothing is written to the internal memory (eMMC); only when you make it read-write is the documents area written to (see "Making the internal documents read-write" below). Remove the SD card and the DM250 boots its stock software.
 - This is a test release. Read the disclaimer below first.
 
-Version: 2026.12.12.1 (Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.12.1 )
+Version: 2026.12.13 (Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.13 )
 
 ## Disclaimer
 
@@ -22,21 +22,21 @@ Version: 2026.12.12.1 (Release: https://github.com/yasoteien/pomera-dm250-image/
 
 - **A microSD card of 8 GB or larger** (a 4 GB card is too small). Writing the image erases the whole card.
 - A PC that can write SD cards (Windows, macOS, or Linux).
-- `pomera-dm250-trixie-2026.12.12.1.img.xz` and `SHA256SUMS` from the Release.
+- `pomera-dm250-trixie-2026.12.13.img.xz` and `SHA256SUMS` from the Release.
 
 ## Verify the download (sha256)
 
 `SHA256SUMS` has two lines: the `.img.xz` you download and the `.img` inside it. Make sure the hash of your `.img.xz` matches the `.img.xz` line.
 
-- Windows (PowerShell): `Get-FileHash .\pomera-dm250-trixie-2026.12.12.1.img.xz -Algorithm SHA256`
+- Windows (PowerShell): `Get-FileHash .\pomera-dm250-trixie-2026.12.13.img.xz -Algorithm SHA256`
 - macOS: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 (`--ignore-missing` skips the `.img` line, since you do not have that file.) The values for this version:
 
 ```
-c34e02b0f1773f5f25a4eddc04ee60bd0ccb557e42dbaf2ff32f612116663564  pomera-dm250-trixie-2026.12.12.1.img.xz
-11b3020fd73d67b89e0550c308e26b676da314d171ed4e385609c0bee0afd14c  pomera-dm250-trixie-2026.12.12.1.img
+cfbf6cd36e29391e196df14c8dd56dfa3a181ac64066f01cbcac82ab1f5e41a2  pomera-dm250-trixie-2026.12.13.img.xz
+50fca0d2930810467bfe8d46bf95cf35cc5d6f29e04fb0dedfce928c5de78e18  pomera-dm250-trixie-2026.12.13.img
 ```
 
 ## Writing the SD card
@@ -47,7 +47,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 1. Install and open Raspberry Pi Imager.
 2. You do not need to choose a device ("No filtering" is fine).
-3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-trixie-2026.12.12.1.img.xz`.
+3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-trixie-2026.12.13.img.xz`.
 4. Under "Choose storage", pick the SD card. **Check the size and name so that you do not pick another disk.**
 5. If asked about OS customisation, answer **"No"** (this image asks for a user name and password on its first boot).
 6. When writing and verifying are done, eject the card.
@@ -56,7 +56,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 ```
 lsblk                          # find the SD card (e.g. /dev/sdX) by its size
-xz -dc pomera-dm250-trixie-2026.12.12.1.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-trixie-2026.12.13.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### macOS with dd
@@ -66,7 +66,7 @@ Install `xz` with Homebrew or similar (`brew install xz`).
 ```
 diskutil list                  # find the SD card (e.g. /dev/diskN) by its size
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-trixie-2026.12.12.1.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-trixie-2026.12.13.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 
@@ -188,6 +188,16 @@ Right after logging in, the console cannot show Japanese, so messages are in Eng
 - Terminal and CLI tools: fbterm, tmux, screen, htop, fdclone
 - XFCE: xfce4-terminal, Thunar, pavucontrol (volume), blueman (Bluetooth)
 - Audio: fluidsynth, alsa-utils
+- Emulator: px68k-pomera (X68000)
+
+## X68000 emulator (px68k-pomera)
+
+The Sharp X68000 emulator [px68k-pomera](https://github.com/yasoteien/px68k-pomera) is included and is updated from the apt repository (pomera-kernel-apt).
+
+- Run `x68` on the text console (not under X) to start Human68k. Quit with `POWEROFF` or by holding ESC for 2 seconds.
+- No X68000 software is included. `x68-get list` shows what can be downloaded from the original distribution sites; files are saved under `~/x68k`.
+- The included IPL-ROM, CGROM and Human68k 3.02 (not GPL) were released free of charge by Sharp and other rights holders; see `/usr/lib/px68k-pomera/system/許諾条件.txt` for the terms.
+- See `/usr/share/doc/px68k-pomera/README.md` and `MANUAL.md`.
 
 ## Extras
 

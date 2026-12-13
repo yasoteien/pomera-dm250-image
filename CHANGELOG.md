@@ -4,6 +4,47 @@
 
 **テスト版です。無保証で、使うのは自己責任です。** キングジム、および ichinomoto 氏が ekesete.net で公開されている DM250 用 Debian 13 イメージとは関係のない、非公式の物です（README の「免責」）。
 
+## [2026.12.13] - 2026-12-13
+
+**X68000 エミュレータ px68k-pomera を収録したリリースです。** カーネル（7.3.8）、FDTP、おまけは 2026.12.12.1 版と同じです。
+
+### 追加
+
+- X68000 エミュレータ [px68k-pomera](https://github.com/yasoteien/px68k-pomera) 2026.12.13.1 を収録しました。テキストコンソール（X を起動していない状態）で `x68` を実行すると Human68k が起動します。Human68k 以外の X68000 用ソフトは収録していません。`x68-get list` でダウンロードできるソフトの一覧を表示し、`x68-get <名前>` で配布元からダウンロードします。
+- 使い方は README の「X68000 エミュレータ（px68k-pomera）」と `/usr/share/doc/px68k-pomera/README.md` を参照してください。
+
+### 変更
+
+- CPU の周波数を調整する方式（cpufreq の governor）を、ondemand から schedutil に変更しました。ondemand では、px68k-pomera の実行中に周波数が低いまま上がらず、音が途切れる事がありました。schedutil でも、負荷が低い時は今までどおり周波数が下がります。設定は `/etc/tmpfiles.d/pomera-cpufreq.conf` にあります。元に戻す場合は、このファイルの `schedutil` を `ondemand` に書き換えてから再起動してください。
+
+### 2026.12.12.x 版を使っている人へ
+
+- イメージを書き込み直さなくても、次のコマンドでインストールできます。
+
+```
+sudo apt update && sudo apt install px68k-pomera
+```
+
+- px68k-pomera は、音声と MIDI のスレッドをリアルタイム優先度で動かします。2026.12.12 版（2026.12.12.1 版より前）を使っている場合は、次のコマンドでリアルタイム優先度の設定を追加してから再起動してください（2026.12.12.1 版以降は設定済みです）。
+
+```
+echo '@audio - rtprio 50' | sudo tee /etc/security/limits.d/90-pomera-rtprio.conf
+```
+
+- CPU の周波数を調整する方式を schedutil に切り替えるには、次のコマンドを実行します（すぐに切り替わり、再起動後も維持されます）。元に戻す場合は、`/etc/tmpfiles.d/pomera-cpufreq.conf` の `schedutil` を `ondemand` に書き換えてから再起動してください。
+
+```
+echo 'w /sys/devices/system/cpu/cpufreq/policy0/scaling_governor - - - - schedutil' | sudo tee /etc/tmpfiles.d/pomera-cpufreq.conf
+sudo systemd-tmpfiles --create /etc/tmpfiles.d/pomera-cpufreq.conf
+```
+
+### English
+
+- Added the X68000 emulator [px68k-pomera](https://github.com/yasoteien/px68k-pomera) 2026.12.13.1. Run `x68` on the console to start Human68k. No X68000 software is included; `x68-get list` shows what can be downloaded from the original distribution sites.
+- On 2026.12.12.x, install it without rewriting the card: `sudo apt update && sudo apt install px68k-pomera`.
+- On 2026.12.12 (before 2026.12.12.1), add the real-time priority setting and reboot: `echo '@audio - rtprio 50' | sudo tee /etc/security/limits.d/90-pomera-rtprio.conf`.
+- The CPU frequency governor is now schedutil instead of ondemand (`/etc/tmpfiles.d/pomera-cpufreq.conf`); with ondemand the frequency stayed low while the emulator ran and the sound broke up. On 2026.12.12.x, use the two commands above to switch.
+
 ## [2026.12.12.1] - 2026-12-12
 
 **2026.12.12 版の不具合を修正したリリースです。** カーネル（7.3.8）、FDTP、おまけは 2026.12.12 版と同じです。
