@@ -4,13 +4,13 @@ An SD card image that runs Debian 13 (trixie) on the King Jim Pomera DM250 (Japa
 
 The Japanese README ([README.md](README.md)) is the authoritative version.
 
-- Contents: Debian 13 (trixie, armhf), a self-built Linux kernel 7.3.8 (Linux 7.3 plus DM250 patches) and U-Boot, Japanese display and input (ja_JP.UTF-8, Japanese fonts, Mozc, the DM250 JIS keyboard layout; Hankaku/Zenkaku and Ctrl+Space toggle input in both X and the console), XFCE, and FDTP 1.18 (a writing tool, with the recommended settings applied).
-- Extras: `rmp-jukebox` (a player for MIDI/RCP songs on an external USB MIDI sound module) and `tenmaho2`/`tenmaho3` (prototype games). They are only in this SD image (see "Extras").
+- Contents: Debian 13 (trixie, armhf), a self-built Linux kernel 7.3.9 (Linux 7.3 plus DM250 patches) and U-Boot, Japanese display and input (ja_JP.UTF-8, Japanese fonts, Mozc, the DM250 JIS keyboard layout; Hankaku/Zenkaku and Ctrl+Space toggle input in both X and the console), XFCE, and FDTP 1.19 (a writing tool, with the recommended settings applied).
+- Extras: `rmp-jukebox` (a player for MIDI/RCP songs on an external USB MIDI sound module) and `tenmaho2`/`tenmaho3`/`tenmaho4` (prototype games). They are only in this SD image (see "Extras").
 - **For the Japanese DM250 only.** Do not use it on the DM250US or the DM200.
 - By default, nothing is written to the internal memory (eMMC); only when you make it read-write is the documents area written to (see "Making the internal documents read-write" below). Remove the SD card and the DM250 boots its stock software.
 - This is a test release. Read the disclaimer below first.
 
-Version: 2026.12.13 (Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.13 )
+Version: 2026.12.17 (Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.17 )
 
 ## Disclaimer
 
@@ -22,21 +22,21 @@ Version: 2026.12.13 (Release: https://github.com/yasoteien/pomera-dm250-image/re
 
 - **A microSD card of 8 GB or larger** (a 4 GB card is too small). Writing the image erases the whole card.
 - A PC that can write SD cards (Windows, macOS, or Linux).
-- `pomera-dm250-trixie-2026.12.13.img.xz` and `SHA256SUMS` from the Release.
+- `pomera-dm250-trixie-2026.12.17.img.xz` and `SHA256SUMS` from the Release.
 
 ## Verify the download (sha256)
 
 `SHA256SUMS` has two lines: the `.img.xz` you download and the `.img` inside it. Make sure the hash of your `.img.xz` matches the `.img.xz` line.
 
-- Windows (PowerShell): `Get-FileHash .\pomera-dm250-trixie-2026.12.13.img.xz -Algorithm SHA256`
+- Windows (PowerShell): `Get-FileHash .\pomera-dm250-trixie-2026.12.17.img.xz -Algorithm SHA256`
 - macOS: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 (`--ignore-missing` skips the `.img` line, since you do not have that file.) The values for this version:
 
 ```
-cfbf6cd36e29391e196df14c8dd56dfa3a181ac64066f01cbcac82ab1f5e41a2  pomera-dm250-trixie-2026.12.13.img.xz
-50fca0d2930810467bfe8d46bf95cf35cc5d6f29e04fb0dedfce928c5de78e18  pomera-dm250-trixie-2026.12.13.img
+331a9da7dd50ee511415b639418b61826ea858cf8613ea1344c420d6ade5f9e7  pomera-dm250-trixie-2026.12.17.img.xz
+e7935b35f254e8a27f84dbe343c10d285d3769d98f50cea6a52a7d691e0f00b6  pomera-dm250-trixie-2026.12.17.img
 ```
 
 ## Writing the SD card
@@ -47,7 +47,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 1. Install and open Raspberry Pi Imager.
 2. You do not need to choose a device ("No filtering" is fine).
-3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-trixie-2026.12.13.img.xz`.
+3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-trixie-2026.12.17.img.xz`.
 4. Under "Choose storage", pick the SD card. **Check the size and name so that you do not pick another disk.**
 5. If asked about OS customisation, answer **"No"** (this image asks for a user name and password on its first boot).
 6. When writing and verifying are done, eject the card.
@@ -56,7 +56,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 ```
 lsblk                          # find the SD card (e.g. /dev/sdX) by its size
-xz -dc pomera-dm250-trixie-2026.12.13.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-trixie-2026.12.17.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### macOS with dd
@@ -66,7 +66,7 @@ Install `xz` with Homebrew or similar (`brew install xz`).
 ```
 diskutil list                  # find the SD card (e.g. /dev/diskN) by its size
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-trixie-2026.12.13.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-trixie-2026.12.17.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 
@@ -204,7 +204,7 @@ The Sharp X68000 emulator [px68k-pomera](https://github.com/yasoteien/px68k-pome
 Only in this SD image (not in the apt repository; they are updated with new image releases). See `/usr/share/doc/pomera-extras/README.ja.md`.
 
 - `rmp-jukebox`: Retro MIDI Player for the Pomera. Plays MIDI/RCP songs on an external USB MIDI module (no built-in synthesizer, no network MIDI). Console or X (XFCE menu: Multimedia).
-- `tenmaho2`, `tenmaho3`: prototype games (a side-scrolling shooter and mahjong). Console only; they draw directly to the screen and stop with "表示に失敗" under X.
+- `tenmaho2`, `tenmaho3`, `tenmaho4`: prototype games (a side-scrolling shooter, mahjong and a roguelike; press H in `tenmaho4` for help). Console only; they draw directly to the screen and stop with "表示に失敗" under X.
 - The DM250 has a single USB port, so **a USB mouse can cause crackles in the sound**. Unplug the USB mouse while playing, or use a Bluetooth mouse.
 - Remove them with `sudo apt purge pomera-extras`.
 

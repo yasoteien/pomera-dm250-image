@@ -4,6 +4,39 @@
 
 **テスト版です。無保証で、使うのは自己責任です。** キングジム、および ichinomoto 氏が ekesete.net で公開されている DM250 用 Debian 13 イメージとは関係のない、非公式の物です（README の「免責」）。
 
+## [2026.12.17] - 2026-12-17
+
+**おまけ（pomera-extras）に「転生魔法少女は忙しい」第4章（ローグライク）を追加したリリースです。** あわせて、カーネル（7.3.9）、FDTP（1.19）、おまけの rmp-jukebox・tenmaho2・tenmaho3 を更新しました。
+
+### 追加
+
+- おまけ（pomera-extras）に `tenmaho4`（転生魔法少女は忙しい 第4章、ローグライクの試作版）を追加しました。コンソール（X を起動していない状態）で `tenmaho4` を実行します。キーボードだけで遊べます。操作は H キーで開くヘルプで確認できます。終了するには、Esc キーで一時停止メニューを開き、「終わる」を選びます。
+
+### 変更
+
+- カーネルを pomera-kernel 2026.12.15.1（Linux 7.3.9、`pomera-kernel-tools` 0.13）に更新しました。
+- FDTP を 1.19 に更新しました。
+- `tenmaho2`・`tenmaho3`（おまけ）: 曲と効果音を Ogg Vorbis 形式に変換しました。SD カードからの読み込み量が減り、初回の読み込みが速くなります。曲の読み込みが終わるまで「NOW LOADING」を表示し、終わってから場面を始めます。
+- `rmp-jukebox`（おまけ）: CPU の割り当てと優先度を見直し、曲と WRD・SRY の画像の読み込みを、画面の描画とは別のスレッドで行うようにしました。終了時に MIDI の送信完了を待つ時間に上限を設けました。
+- 初回の起動時に、systemd がサービスの有効・無効を既定の状態に戻さないようにしました。イメージで設定した状態のまま起動します。
+
+### 修正
+
+- `tenmaho2`・`tenmaho3`・`tenmaho4`（おまけ）: 32 ビット環境で WAV ファイルの末尾を読み込む際に、位置の計算がオーバーフローする不具合を修正しました。
+
+### 2026.12.13 以前のバージョンを使っている人へ
+
+- カーネルと FDTP は、イメージを書き込み直さなくても `sudo apt update && sudo apt full-upgrade` で更新されます。
+- おまけ（`tenmaho4` の追加、`rmp-jukebox`・`tenmaho2`・`tenmaho3` の更新）はイメージにだけ収録しているので、新しいイメージを書き込むとインストールされます。書き込むと SD カードの中身はすべて置き換わるので、事前にホームディレクトリの文書・設定・セーブデータなどをバックアップしてください。
+
+### English
+
+- Added `tenmaho4` to the extras: chapter 4 of "Tensei Mahou Shoujo wa Isogashii" (a roguelike prototype). Run `tenmaho4` on the console (not under X). Keyboard only; press H for help, and quit from the pause menu (Esc).
+- Kernel: pomera-kernel 2026.12.15.1 (Linux 7.3.9, `pomera-kernel-tools` 0.13). FDTP 1.19.
+- Extras: `tenmaho2` and `tenmaho3` use Ogg Vorbis for music and sound effects and load faster; `rmp-jukebox` moves song and WRD/SRY image loading off the drawing thread. Fixed an overflow when reading the end of a WAV file on 32-bit systems.
+- The first boot no longer lets systemd reset the enabled/disabled state of services to the defaults.
+- On 2026.12.13 or earlier, `sudo apt update && sudo apt full-upgrade` updates the kernel and FDTP; the extras come only with a new image.
+
 ## [2026.12.13] - 2026-12-13
 
 **X68000 エミュレータ px68k-pomera を収録したリリースです。** カーネル（7.3.8）、FDTP、おまけは 2026.12.12.1 版と同じです。
