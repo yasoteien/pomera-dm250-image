@@ -18,11 +18,10 @@
 - FDTP を 1.19 に更新しました。
 - `tenmaho2`・`tenmaho3`（おまけ）: 曲と効果音を Ogg Vorbis 形式に変換しました。SD カードからの読み込み量が減り、初回の読み込みが速くなります。曲の読み込みが終わるまで「NOW LOADING」を表示し、終わってから場面を始めます。
 - `rmp-jukebox`（おまけ）: CPU の割り当てと優先度を見直し、曲と WRD・SRY の画像の読み込みを、画面の描画とは別のスレッドで行うようにしました。終了時に MIDI の送信完了を待つ時間に上限を設けました。
-- 初回の起動時に、systemd がサービスの有効・無効を既定の状態に戻さないようにしました。イメージで設定した状態のまま起動します。
 
 ### 修正
 
-- `tenmaho2`・`tenmaho3`・`tenmaho4`（おまけ）: 32 ビット環境で WAV ファイルの末尾を読み込む際に、位置の計算がオーバーフローする不具合を修正しました。
+- `tenmaho2`・`tenmaho3`（おまけ）: 32 ビット環境で WAV ファイルの末尾を読み込む際に、位置の計算がオーバーフローする不具合を修正しました。
 
 ### 2026.12.13 以前のバージョンを使っている人へ
 
@@ -34,7 +33,6 @@
 - Added `tenmaho4` to the extras: chapter 4 of "Tensei Mahou Shoujo wa Isogashii" (a roguelike prototype). Run `tenmaho4` on the console (not under X). Keyboard only; press H for help, and quit from the pause menu (Esc).
 - Kernel: pomera-kernel 2026.12.15.1 (Linux 7.3.9, `pomera-kernel-tools` 0.13). FDTP 1.19.
 - Extras: `tenmaho2` and `tenmaho3` use Ogg Vorbis for music and sound effects and load faster; `rmp-jukebox` moves song and WRD/SRY image loading off the drawing thread. Fixed an overflow when reading the end of a WAV file on 32-bit systems.
-- The first boot no longer lets systemd reset the enabled/disabled state of services to the defaults.
 - On 2026.12.13 or earlier, `sudo apt update && sudo apt full-upgrade` updates the kernel and FDTP; the extras come only with a new image.
 
 ## [2026.12.13] - 2026-12-13
