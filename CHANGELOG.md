@@ -4,6 +4,27 @@
 
 **テスト版です。無保証で、使うのは自己責任です。** キングジム、および ichinomoto 氏が ekesete.net で公開されている DM250 用 Debian 13 イメージとは関係のない、非公式の物です（README の「免責」）。
 
+## [2026.12.20] - 2026-12-20
+
+**カーネルを Linux 7.3.10 に更新したリリースです。** あわせて FDTP を 1.20 に更新しました。おまけ（`pomera-extras`・`px68k-pomera`）は 2026.12.17 版と同じです。
+
+### 変更
+
+- カーネルを pomera-kernel 2026.12.20（Linux 7.3.10、`pomera-kernel-tools` 0.13）に更新しました。SD カード・Wi-Fi・Bluetooth の不具合を修正しています。
+- FDTP を 1.20 に更新しました。原稿を縦書きで読める装丁本モード、Word（.docx）への書き出し、ポメラの日記を本の形で読む機能を追加しました。
+
+### 2026.12.17 以前の版を使っている人へ
+
+- カーネルと FDTP は、イメージを書き込み直さなくても `sudo apt update && sudo apt full-upgrade` で更新できます。
+- Linux 7.3.9 からの更新で、カーネルパッケージの展開中に SD カードが応答しなくなり、更新が止まることがあります。10 分以上進まない場合は、電源を強制的に切って入れ直し、`sudo dpkg --configure -a` のあとに、もう一度 `sudo apt full-upgrade` を実行してください。このイメージには最初から Linux 7.3.10 が入っているので、書き込んだ後の最初の更新で 7.3.9 からカーネルを更新することはありません。原因は調査中です。
+
+### English
+
+- Kernel: pomera-kernel 2026.12.20 (Linux 7.3.10, `pomera-kernel-tools` 0.13), with fixes for the SD card, Wi-Fi and Bluetooth.
+- FDTP 1.20: book mode, Word (.docx) export, and reading the Pomera diary as a book.
+- The extras (`pomera-extras`, `px68k-pomera`) are unchanged from 2026.12.17.
+- On 2026.12.17 or earlier, `sudo apt update && sudo apt full-upgrade` updates the kernel and FDTP without rewriting the image. When upgrading from Linux 7.3.9, the upgrade may hang while the kernel package is being unpacked. If it stalls for more than 10 minutes, force the power off and turn it back on, run `sudo dpkg --configure -a`, and then run `sudo apt full-upgrade` again. This image ships with Linux 7.3.10, so its first upgrade does not update the kernel from 7.3.9. The cause is under investigation.
+
 ## [2026.12.17] - 2026-12-17
 
 **おまけ（pomera-extras）に「転生魔法少女は忙しい」第4章（ローグライク）を追加したリリースです。** あわせて、カーネル（7.3.9）、FDTP（1.19）、おまけの rmp-jukebox・tenmaho2・tenmaho3 を更新しました。

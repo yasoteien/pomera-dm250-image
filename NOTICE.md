@@ -10,12 +10,12 @@
 
 ## 2. 独自のカーネルと U-Boot
 
-- Linux カーネル 7.3.9（Linux 7.3 ＋ DM250 用のパッチ）、デバイスツリー（RSCE）、U-Boot、`pomera-kernel-tools` のソースは https://github.com/yasoteien/pomera-kernel にあります。以後の更新は、apt リポジトリ（https://yasoteien.github.io/pomera-kernel-apt/ ）から入ります。
+- Linux カーネル 7.3.10（Linux 7.3 ＋ DM250 用のパッチ）、デバイスツリー（RSCE）、U-Boot、`pomera-kernel-tools` のソースは https://github.com/yasoteien/pomera-kernel にあります。以後の更新は、apt リポジトリ（https://yasoteien.github.io/pomera-kernel-apt/ ）から入ります。
 - ライセンス: カーネルとパッチは GPL-2.0、U-Boot は GPL-2.0+、スクリプトは GPL-2.0-or-later。詳しくは pomera-kernel の README と LICENSE を参照してください。デバイスツリーの出典も同じ README にあります。
 
 ## 3. FDTP
 
-- FDTP 1.19 は https://github.com/yasoteien/fdtp の公開 Release の armhf 用 .deb を、sha256 で照合してそのままインストールしています。ソースとライセンスはそのリポジトリと、イメージの中の `/usr/share/doc/fdtp/copyright` にあります。
+- FDTP 1.20 は https://github.com/yasoteien/fdtp の公開 Release の armhf 用 .deb を、sha256 で照合してそのままインストールしています。ソースとライセンスはそのリポジトリと、イメージの中の `/usr/share/doc/fdtp/copyright` にあります。
 - その .deb に入っている `fdtp-dict`（純正の電子辞書を読むツール）は、ソースを公開していないバイナリです。FDTP の本体とは別のプログラムで、ライセンスも別です（同じ copyright のファイルに書いています）。
 
 ## 4. Wi-Fi と Bluetooth のファームウェア
@@ -95,7 +95,7 @@ contained in the Software.
 - The X68000 emulator px68k-pomera is GPL-2.0 (source: https://github.com/yasoteien/px68k-pomera ); fmgen has its own terms. The included IPL-ROM, CGROM and Human68k 3.02 were released free of charge by Sharp and others and may be used only on Sharp X series machines and their emulators, not for commercial purposes (`/usr/lib/px68k-pomera/system/許諾条件.txt`).
 - Extras (pomera-extras: rmp-jukebox and the tenmaho prototype games) are yasoteien's own binaries and assets, without source, distributed only as part of this SD image (no redistribution outside the image). Rust crate licenses are in `/usr/share/doc/pomera-extras/rust-crates/`. The on-screen glyph images (`glyphs-*`) are made from Noto Sans CJK JP Bold (SIL OFL 1.1; text in `/usr/share/doc/fonts-noto-cjk/copyright`).
 - The Mozc keymap template in `/etc/skel` is based on Mozc 2.29 `ms-ime.tsv` (Google, BSD 3-Clause) with Ctrl+Space added.
-- FDTP 1.19: the public armhf .deb from https://github.com/yasoteien/fdtp, installed unchanged (checked by sha256). It includes `fdtp-dict`, a separate binary whose source is not published.
+- FDTP 1.20: the public armhf .deb from https://github.com/yasoteien/fdtp, installed unchanged (checked by sha256). It includes `fdtp-dict`, a separate binary whose source is not published.
 - Wi-Fi NVRAM and Bluetooth HCD: from Armbian firmware (commit 2a9e1c19460401443267926181191d57e3ff175d); see `/usr/share/doc/pomera-image-firmware/NOTICE` in the image.
 - Boot parts at sector 64: `RK3128_DDR_300M_V2.04.bin` and `rk312xminiloaderall.bin` from rockchip-linux/rkbin commit 97bcee07, packed with U-Boot `mkimage -n rk3128 -T rksd`. Hashes and the rkbin LICENSE are in section 5 above.
 - The image's own scripts and settings: GPL-2.0-or-later by yasoteien; the scripts in the image are the source.
