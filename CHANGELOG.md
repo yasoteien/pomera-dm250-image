@@ -6,9 +6,9 @@
 
 ## [2026.12.23] - 2026-12-23
 
-**おまけ（pomera-extras）に「転生魔法少女は忙しい」第5章（2D 対戦格闘）を追加し、第4章にエンディングの動画を追加したリリースです。** カーネル、FDTP、`px68k-pomera` は 2026.12.22 版と同じです。
+**Linux 7.3 系が LTS（長期サポート）になった区切りのリリースです。** おまけ（pomera-extras）には、「転生魔法少女は忙しい」第5章（2D 対戦格闘）と、第4章のエンディングの動画を追加しました。
 
-収録しているカーネルの Linux 7.3 系は、kernel.org で longterm（LTS、長期サポート）に指定されました。サポートは 2028 年 10 月まで続く予定です（2026 年 12 月 23 日時点、[kernel.org のリリース一覧](https://www.kernel.org/category/releases.html)）。
+収録している Linux 7.3 系カーネルは、kernel.org で longterm（LTS、長期サポート）に指定されました。サポートは 2028 年 10 月まで続く予定です（2026 年 12 月 23 日時点、[kernel.org のリリース一覧](https://www.kernel.org/category/releases.html)）。カーネル（7.3.10）、FDTP、`px68k-pomera` は 2026.12.22 版と同じです。
 
 ### 追加
 
@@ -25,6 +25,7 @@
 
 ### English
 
+- This release marks Linux 7.3 becoming a longterm (LTS) series.
 - Added `tenmaho5` to the extras: chapter 5 of "Tensei Mahou Shoujo wa Isogashii" (a 2D fighting game prototype). Run `tenmaho5` on the console (not under X). It is designed for a gamepad (Logitech F310, sold as Logicool F310 in Japan, in D mode); a keyboard also works. Press BACK or H for help, and quit from the title screen.
 - `tenmaho4` (chapter 4) now has an ending movie, and its dialogue follows version 5.0.0 for iOS.
 - The kernel (Linux 7.3.10), FDTP and `px68k-pomera` are the same as in 2026.12.22. Linux 7.3 is now a longterm (LTS) release on kernel.org, with a projected EOL of October 2028. The extras are only in the image; writing a new image replaces everything on the SD card, so back up your home directory first.
