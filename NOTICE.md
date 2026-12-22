@@ -67,7 +67,7 @@ contained in the Software.
 
 ## 6. おまけ（pomera-extras）
 
-- `/opt/rmp-jukebox`（Retro MIDI Player の Pomera 版）と `/opt/tenmaho`（転生魔法少女は忙しい 第2章・第3章・第4章の試作版。実行ファイル・シナリオ・絵・曲・声）は、yasoteien の著作物です。ソースは含みません。**この SD イメージの一部としてだけ配布します。イメージの外での再配布はお断りします。** 曲は Google の Lyria、声は Irodori-TTS（モデルは MIT）で作り、編集した物です。
+- `/opt/rmp-jukebox`（Retro MIDI Player の Pomera 版）と `/opt/tenmaho`（転生魔法少女は忙しい 第2章・第3章・第4章・第5章の試作版。実行ファイル・シナリオ・絵・曲・声）は、yasoteien の著作物です。ソースは含みません。**この SD イメージの一部としてだけ配布します。イメージの外での再配布はお断りします。** 曲は Google の Lyria、声は Irodori-TTS（モデルは MIT）で作り、編集した物です。
 - `/opt/tenmaho` の実行ファイルは Rust の crate を静的リンクしています。各 crate のライセンスとライセンス本文は `/usr/share/doc/pomera-extras/rust-crates/` にあります。ライセンスは crates.io の表示のとおりで、ほとんどの crate は MIT・Apache-2.0・Zlib・0BSD・Unlicense のうち複数から選べます。そのほか、ogg には BSD-3-Clause が適用され、unicode-ident には MIT か Apache-2.0 に加えて Unicode-3.0 が適用されます。
 - 画面表示用の文字の画像（`/opt/tenmaho` の `glyphs-*`）は、Noto Sans CJK JP Bold（SIL Open Font License 1.1）から生成しています。ライセンス本文は `/usr/share/doc/fonts-noto-cjk/copyright` にあります。
 - 詳しくは `/usr/share/doc/pomera-extras/copyright` を見てください。

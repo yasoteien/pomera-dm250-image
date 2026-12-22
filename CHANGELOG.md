@@ -4,6 +4,31 @@
 
 **テスト版です。無保証で、使うのは自己責任です。** キングジム、および ichinomoto 氏が ekesete.net で公開されている DM250 用 Debian 13 イメージとは関係のない、非公式の物です（README の「免責」）。
 
+## [2026.12.23] - 2026-12-23
+
+**おまけ（pomera-extras）に「転生魔法少女は忙しい」第5章（2D 対戦格闘）を追加し、第4章にエンディングの動画を追加したリリースです。** カーネル、FDTP、`px68k-pomera` は 2026.12.22 版と同じです。
+
+収録しているカーネルの Linux 7.3 系は、kernel.org で longterm（LTS、長期サポート）に指定されました。サポートは 2028 年 10 月まで続く予定です（2026 年 12 月 23 日時点、[kernel.org のリリース一覧](https://www.kernel.org/category/releases.html)）。
+
+### 追加
+
+- `tenmaho5`（転生魔法少女は忙しい 第5章、2D 対戦格闘の試作版）を追加しました。コンソール（X を起動していない状態）で `tenmaho5` を実行します。ゲームパッド（Logicool F310 の D モード）での操作を前提にしていますが、キーボードでも遊べます。操作は BACK ボタンか H キーで開く「遊び方」で確認できます。終了するには、タイトル画面で「終わる」を選びます。
+
+### 変更
+
+- `tenmaho4`（第4章）にエンディングの動画を追加し、台詞を iOS 版 5.0.0 に合わせました。
+
+### 2026.12.22 以前のバージョンを使っている方へ
+
+- おまけはイメージにのみ収録しているため、利用するには新しいイメージを書き込む必要があります。書き込むと SD カードの内容はすべて置き換わるので、事前にホームディレクトリの文書・設定・セーブデータなどをバックアップしてください。
+- カーネルと FDTP は、イメージを書き込み直さなくても `sudo apt update && sudo apt full-upgrade` のあとに再起動すると更新できます。2026.12.20 以前のバージョンから更新する場合は、下の 2026.12.22 の「2026.12.20 以前のバージョンを使っている方へ」もお読みください。
+
+### English
+
+- Added `tenmaho5` to the extras: chapter 5 of "Tensei Mahou Shoujo wa Isogashii" (a 2D fighting game prototype). Run `tenmaho5` on the console (not under X). It is designed for a gamepad (Logitech F310, sold as Logicool F310 in Japan, in D mode); a keyboard also works. Press BACK or H for help, and quit from the title screen.
+- `tenmaho4` (chapter 4) now has an ending movie, and its dialogue follows version 5.0.0 for iOS.
+- The kernel (Linux 7.3.10), FDTP and `px68k-pomera` are the same as in 2026.12.22. Linux 7.3 is now a longterm (LTS) release on kernel.org, with a projected EOL of October 2028. The extras are only in the image; writing a new image replaces everything on the SD card, so back up your home directory first.
+
 ## [2026.12.22] - 2026-12-22
 
 **SD カードから読み込んだデータが、エラー表示なしに壊れることがある不具合を修正したカーネルを収録しました。** 2026.12.20 以前のバージョンを使っている方は、下の「2026.12.20 以前のバージョンを使っている方へ」の手順で更新してください。
