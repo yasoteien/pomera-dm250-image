@@ -4,6 +4,29 @@
 
 **テスト版です。無保証で、使うのは自己責任です。** キングジム、および ichinomoto 氏が ekesete.net で公開されている DM250 用 Debian 13 イメージとは関係のない、非公式の物です（README の「免責」）。
 
+## [2026.12.22] - 2026-12-22
+
+**SD カードから読み込んだデータが、エラー表示なしに壊れることがある不具合を修正したカーネルを収録しました。** 2026.12.20 以前のバージョンを使っている方は、下の「2026.12.20 以前のバージョンを使っている方へ」の手順で更新してください。
+
+### 変更
+
+- カーネルを pomera-kernel 2026.12.22（Linux 7.3.10、`pomera-kernel-tools` 0.13）に更新しました。SD カードから一度に大量のデータを読み込むとデータが壊れることがある不具合（Linux カーネルのバグ）を修正し、SD カードの読み書きエラーをカーネルログに記録するようにしました。
+- FDTP を 1.21 に更新しました。原稿を音声で確認できる読み上げ機能を追加しています。読み上げに必要なパッケージ（`open-jtalk`、`open-jtalk-mecab-naist-jdic`）も最初から入っています。
+- `px68k-pomera` を 2026.12.21 に更新しました。
+- `pomera-extras` は 2026.12.17 版から変更ありません。
+
+### 2026.12.20 以前のバージョンを使っている方へ
+
+- イメージを書き込み直さなくても、`sudo apt update && sudo apt full-upgrade` のあとに再起動すると、カーネル、FDTP、`px68k-pomera` を更新できます。読み上げに必要なパッケージも一緒に入ります。
+- 更新作業中はまだ更新前のカーネルが動作しており、途中で DM250 が応答しなくなることがあります。今回修正した不具合が原因の可能性がありますが、まだ特定できていません。10 分以上画面が変わらず、キー操作も受け付けない場合は、電源を強制的に切って入れ直してください。その場合は、起動後に `sudo dpkg --configure -a` を実行し、もう一度 `sudo apt full-upgrade` を実行し、完了後に再起動してください。
+
+### English
+
+- Kernel: pomera-kernel 2026.12.22 (Linux 7.3.10, `pomera-kernel-tools` 0.13). It fixes a Linux kernel bug that could silently corrupt data in large reads from the SD card, and logs SD card errors.
+- FDTP 1.21: reads manuscripts aloud for proofreading. The packages it needs (`open-jtalk`, `open-jtalk-mecab-naist-jdic`) are included.
+- `px68k-pomera` 2026.12.21. `pomera-extras` is unchanged from 2026.12.17.
+- On 2026.12.20 or earlier, `sudo apt update && sudo apt full-upgrade` and a reboot update the kernel and FDTP without rewriting the image. The old kernel is still running during the upgrade, and the DM250 may stop responding; the bug fixed here may be the cause, but this is not confirmed. If it stalls for more than 10 minutes, force the power off and turn it back on, run `sudo dpkg --configure -a`, and then run `sudo apt full-upgrade` again.
+
 ## [2026.12.20] - 2026-12-20
 
 **カーネルを Linux 7.3.10 に更新したリリースです。** あわせて FDTP を 1.20 に更新しました。おまけ（`pomera-extras`・`px68k-pomera`）は 2026.12.17 版と同じです。
