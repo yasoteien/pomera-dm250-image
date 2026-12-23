@@ -4,7 +4,7 @@
 
 ## 1. Debian のパッケージ
 
-- rootfs のパッケージは、Debian 13（trixie、armhf）の公式リポジトリ（trixie・trixie-updates・trixie-security の `main` と `non-free-firmware`）からインストールした物で、中身は変えていません。
+- rootfs のパッケージは、Debian 13（trixie、armhf）の公式リポジトリ（trixie・trixie-updates・trixie-security の `main` と `non-free-firmware`）からインストールした物で、中身は変えていません。下の 2・3・6・6a・6b の独自のパッケージ（カーネル、FDTP、おまけ、X68000 エミュレータ、pomera-stock）は除きます。
 - 入っているパッケージとバージョンは、イメージの中で `dpkg-query -W` で確認できます。それぞれのライセンスは、イメージの中の `/usr/share/doc/<パッケージ名>/copyright` にあります。
 - ソース: Debian のリポジトリから `apt-get source <パッケージ名>` で取得できます。同じバージョンは https://snapshot.debian.org/ からも取得できます。
 
