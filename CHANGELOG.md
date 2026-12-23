@@ -4,6 +4,40 @@
 
 **テスト版です。無保証で、使うのは自己責任です。** キングジム、および ichinomoto 氏が ekesete.net で公開されている DM250 用 Debian 13 イメージとは関係のない、非公式の物です（README の「免責」）。
 
+## [2026.12.23.1] - 2026-12-23
+
+**ポメラ本体の純正エディタと ATOK を、Debian のコンソールから使えるようになりました。** 初回起動の時に自動で設定されるので、ログインして `pomera` と入力すると純正エディタが開きます。
+
+### 追加
+
+- `pomera-stock` 1.0.1 を追加しました。`pomera` で純正エディタを開き、Alt+Esc で Debian に戻ります。純正のファイルはイメージに含まれておらず、初回起動の時に、お使いの本体の内蔵メモリから読み取ります。そのため、初回起動の設定にかかる時間が 5 分ほど長くなりました。
+
+### 変更
+
+- FDTP を 1.22 に更新しました。Alt+e で文書を純正エディタで開けます。Ctrl+e の外部エディタは、装丁本モードからも使えます。
+
+### 2026.12.23 以前のバージョンを使っている方へ
+
+- イメージを書き込み直す必要はありません。次のコマンドで同じ機能を追加できます。`sudo pomera-stock-setup` は最初に 1 回だけ実行します（5 分ほど）。
+
+```
+sudo apt update
+sudo apt full-upgrade
+sudo apt install pomera-stock
+sudo pomera-stock-setup
+```
+
+### 確認していないこと
+
+- このイメージを SD カードに書き込んで、初回起動の自動設定を最後まで通す確認は、実機では行っていません。自動で設定できなかった場合は、ログインしてから `sudo pomera-stock-setup` を実行してください。
+
+### English
+
+- Added `pomera-stock` 1.0.1: `pomera` on the console opens the DM250's own editor with ATOK, and `Alt+Esc` returns to Debian. No stock files are in the image; they are read from your own unit at the first boot, which now takes about 5 minutes longer.
+- FDTP 1.22: `Alt+e` opens a document in the stock editor.
+- No need to rewrite the card: `sudo apt update && sudo apt full-upgrade && sudo apt install pomera-stock && sudo pomera-stock-setup` adds the same to earlier images.
+- Not verified on the machine: the automatic setup at the first boot from this image. If it did not work, run `sudo pomera-stock-setup` after logging in.
+
 ## [2026.12.23] - 2026-12-23
 
 **Linux 7.3 系が LTS（長期サポート）になった区切りのリリースです。** おまけ（pomera-extras）には、「転生魔法少女は忙しい」第5章（2D 対戦格闘）と、第4章のエンディングの動画を追加しました。
