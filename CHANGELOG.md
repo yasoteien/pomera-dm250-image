@@ -29,14 +29,15 @@
 
 ### 確認していないこと
 
-- このイメージを SD カードに書き込み、初回起動時の自動設定が完了するかどうかは、実機では確認していません。純正エディタを自動で設定できなかった場合は、ログインしてから `sudo pomera-stock-setup` を実行してください。
+- **このイメージを SD カードに書き込んで起動する確認は、公開の時点ではまだ実機で行っていません。** 確認でき次第、ここに追記します。問題があった場合は、[前のバージョン（2026.12.24.1）](https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.24.1) を使ってください。
+- 初回起動時の自動設定が完了するかどうかも、実機では確認していません。純正エディタを自動で設定できなかった場合は、ログインしてから `sudo pomera-stock-setup` を実行してください。
 
 ### English
 
 - Added `tenmaho6` to the extras: chapter 6 of "Tensei Mahou Shoujo wa Isogashii" (an RPG prototype). Run `tenmaho6` on the console (not under X). It is designed for a gamepad (Logitech F310, sold as Logicool F310 in Japan, in D mode); a keyboard also works. Press BACK or H for help. "NOW LOADING" is shown for about 20 seconds after the start while the music and images are read. To quit, pause with START or Esc, return to the chapter entrance and choose "終わる". The iPhone/iPad version of chapter 6 (version 6.0.0) has been submitted for App Store review (as of December 24, 2026).
 - The `audio` group may now lock up to 512 MB of memory, so that the game can keep its music and images in memory.
 - The kernel (Linux 7.3.11), FDTP, `pomera-stock` and `px68k-pomera` are the same as in 2026.12.24.1. The extras are only in the image; writing a new image replaces everything on the SD card, so back up your home directory first.
-- Not verified on the machine: the automatic setup at the first boot from this image. If the stock editor was not set up, run `sudo pomera-stock-setup` after logging in.
+- Not verified on the machine at the time of release: booting this image from an SD card, and the automatic setup at the first boot from this image. If the stock editor was not set up, run `sudo pomera-stock-setup` after logging in. This entry will be updated after the check. If you have a problem, use [the previous version (2026.12.24.1)](https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.24.1).
 
 ## [2026.12.24.1] - 2026-12-24
 

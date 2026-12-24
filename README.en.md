@@ -12,6 +12,8 @@ The Japanese README ([README.md](README.md)) is the authoritative version.
 
 Version: 2026.12.25 (Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.25 )
 
+At the time of release, booting this version from an SD card has not been checked on a DM250 yet (the result will be added to [CHANGELOG.md](CHANGELOG.md)). If you have a problem, use [the previous version (2026.12.24.1)](https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.24.1).
+
 ## Disclaimer
 
 - This is a test release, provided without any warranty of function, quality, or fitness for a purpose. Use it at your own risk.

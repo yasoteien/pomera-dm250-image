@@ -10,6 +10,8 @@
 
 バージョン: 2026.12.25（Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.25 ）
 
+このバージョンは、公開の時点では、SD カードに書き込んで起動する確認をまだ実機で行っていません（結果は [CHANGELOG.md](CHANGELOG.md) に追記します）。問題があった場合は、[前のバージョン（2026.12.24.1）](https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.24.1) を使ってください。
+
 ## 免責
 
 - これはテスト版です。動作・品質・特定目的への適合性は保証しません（無保証です）。使うのは自己責任でお願いします。
