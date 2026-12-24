@@ -43,7 +43,7 @@
 
 ### 問題があった場合
 
-- 純正エディタを自動で設定できなかった場合は、ログインしてから `sudo pomera-stock-setup` を実行してください。そのほかの問題があった場合は、[前のバージョン（2026.12.24.1）](https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.24.1)を使ってください。
+- 純正エディタを自動で設定できなかった場合は、ログインしてから `sudo pomera-stock-setup` を実行してください。そのほかの問題があった場合は、[Issues](https://github.com/yasoteien/pomera-dm250-image/issues) でお知らせください。
 
 ### English
 
@@ -53,7 +53,7 @@
 - Leftover development comments were removed from the executables and data files of `tenmaho2` to `tenmaho6`. The games themselves are unchanged.
 - Checked on a DM250 with a test image made before the comments were removed (the other materials are the same): booting, the automatic setup at the first boot, rebooting, Wi-Fi, XFCE, the stock editor and starting `tenmaho2` to `tenmaho6`.
 - Not verified on the machine: booting this exact image, and typing the user name, password and Wi-Fi settings at the first boot (unchanged since 2026.12.24.1).
-- If the stock editor was not set up, run `sudo pomera-stock-setup` after logging in. If you have another problem, use [the previous version (2026.12.24.1)](https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.24.1).
+- If the stock editor was not set up, run `sudo pomera-stock-setup` after logging in. If you have another problem, please open an [issue](https://github.com/yasoteien/pomera-dm250-image/issues).
 
 ## [2026.12.24.1] - 2026-12-24
 
