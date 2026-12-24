@@ -67,9 +67,9 @@ contained in the Software.
 
 ## 6. おまけ（pomera-extras）
 
-- `/opt/rmp-jukebox`（Retro MIDI Player の Pomera 版）と `/opt/tenmaho`（転生魔法少女は忙しい 第2章・第3章・第4章・第5章の試作版。実行ファイル・シナリオ・絵・曲・声）は、yasoteien の著作物です。ソースは含みません。**この SD イメージの一部としてだけ配布します。イメージの外での再配布はお断りします。** 曲は Google の Lyria、声は Irodori-TTS（モデルは MIT）で作り、編集した物です。
+- `/opt/rmp-jukebox`（Retro MIDI Player の Pomera 版）と `/opt/tenmaho`（転生魔法少女は忙しい 第2章・第3章・第4章・第5章・第6章の試作版。実行ファイル・シナリオ・絵・曲・声）は、yasoteien の著作物です。ソースは含みません。**この SD イメージの一部としてだけ配布します。イメージの外での再配布はお断りします。** 曲は Google の Lyria、声は Irodori-TTS（モデルは MIT）で作り、編集した物です。
 - `/opt/tenmaho` の実行ファイルは Rust の crate を静的リンクしています。各 crate のライセンスとライセンス本文は `/usr/share/doc/pomera-extras/rust-crates/` にあります。ライセンスは crates.io の表示のとおりで、ほとんどの crate は MIT・Apache-2.0・Zlib・0BSD・Unlicense のうち複数から選べます。そのほか、ogg には BSD-3-Clause が適用され、unicode-ident には MIT か Apache-2.0 に加えて Unicode-3.0 が適用されます。
-- 画面表示用の文字の画像（`/opt/tenmaho` の `glyphs-*`）は、Noto Sans CJK JP Bold（SIL Open Font License 1.1）から生成しています。ライセンス本文は `/usr/share/doc/fonts-noto-cjk/copyright` にあります。
+- 画面表示用の文字の画像（`/opt/tenmaho` の `glyphs-*` と、第6章の `battle/gen/atlas.png` の数字・文字）は、Noto Sans CJK JP Bold（SIL Open Font License 1.1）から生成しています。ライセンス本文は `/usr/share/doc/fonts-noto-cjk/copyright` にあります。
 - 詳しくは `/usr/share/doc/pomera-extras/copyright` を見てください。
 
 ## 6a. X68000 エミュレータ（px68k-pomera）
@@ -98,7 +98,7 @@ contained in the Software.
 - Debian packages: unmodified Debian 13 (trixie, armhf) packages from the official archive (`main`, `non-free-firmware`). List them with `dpkg-query -W`; licenses are in `/usr/share/doc/<package>/copyright`; sources via `apt-get source` or https://snapshot.debian.org/.
 - Kernel, device tree, U-Boot, pomera-kernel-tools: sources at https://github.com/yasoteien/pomera-kernel (GPL-2.0 / GPL-2.0+ / GPL-2.0-or-later); later updates come from its apt repository.
 - The X68000 emulator px68k-pomera is GPL-2.0 (source: https://github.com/yasoteien/px68k-pomera ); fmgen has its own terms. The included IPL-ROM, CGROM and Human68k 3.02 were released free of charge by Sharp and others and may be used only on Sharp X series machines and their emulators, not for commercial purposes (`/usr/lib/px68k-pomera/system/許諾条件.txt`).
-- Extras (pomera-extras: rmp-jukebox and the tenmaho prototype games) are yasoteien's own binaries and assets, without source, distributed only as part of this SD image (no redistribution outside the image). Rust crate licenses are in `/usr/share/doc/pomera-extras/rust-crates/`. The on-screen glyph images (`glyphs-*`) are made from Noto Sans CJK JP Bold (SIL OFL 1.1; text in `/usr/share/doc/fonts-noto-cjk/copyright`).
+- Extras (pomera-extras: rmp-jukebox and the tenmaho prototype games) are yasoteien's own binaries and assets, without source, distributed only as part of this SD image (no redistribution outside the image). Rust crate licenses are in `/usr/share/doc/pomera-extras/rust-crates/`. The on-screen glyph images (`glyphs-*`, and the digits and words in chapter 6's `battle/gen/atlas.png`) are made from Noto Sans CJK JP Bold (SIL OFL 1.1; text in `/usr/share/doc/fonts-noto-cjk/copyright`).
 - The Mozc keymap template in `/etc/skel` is based on Mozc 2.29 `ms-ime.tsv` (Google, BSD 3-Clause) with Ctrl+Space added.
 - pomera-stock 1.0.3 (MIT, https://github.com/yasoteien/pomera-stock ): the same .deb as the public release. The stock editor, ATOK, dictionaries and fonts are not in this image; they are read from your own unit at the first boot.
 - FDTP 1.22: the public armhf .deb from https://github.com/yasoteien/fdtp, installed unchanged (checked by sha256). It includes `fdtp-dict`, a separate binary whose source is not published.

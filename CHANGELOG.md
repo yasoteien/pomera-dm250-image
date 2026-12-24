@@ -4,6 +4,40 @@
 
 **テスト版です。無保証で、使うのは自己責任です。** キングジム、および ichinomoto 氏が ekesete.net で公開されている DM250 用 Debian 13 イメージとは関係のない、非公式の物です（README の「免責」）。
 
+## [2026.12.25] - 2026-12-25
+
+**おまけ（pomera-extras）に、「転生魔法少女は忙しい」第6章（RPG）を追加しました。**
+
+### 追加
+
+- `tenmaho6`（「転生魔法少女は忙しい」第6章、RPG の試作版）を追加しました。コンソール（X を起動していない状態）で `tenmaho6` を実行します。
+  - ゲームパッド（Logicool F310 の D モード）での操作を前提にしていますが、キーボードでも遊べます。操作方法は BACK ボタンか H キーで開く「遊び方」で確認できます。
+  - 起動後、曲や画像の読み込みが終わるまで 20 秒ほど「NOW LOADING」と表示されます。
+  - 音は、USB オーディオ機器（動作を確認したのは Steinberg UR22C）から出ます。接続していない場合は、音なしで動きます。
+  - 終了するには、START ボタンか Esc キーで一時停止して「第六章の入口へ戻る」を選び、入口の画面で「終わる」を選びます。
+  - 第6章の iPhone・iPad 版（バージョン 6.0.0）は、App Store の審査へ提出済みです（2026 年 12 月 24 日時点）。
+
+### 変更
+
+- `tenmaho6` が曲や画像のデータをメモリに固定できるように、`audio` グループのメモリロックの上限を 512MB に設定しました（`/etc/security/limits.d/91-pomera-memlock.conf`）。メモリに余裕がない時でも、音が途切れにくくなります。
+- カーネル（7.3.11）、FDTP、`pomera-stock`、`px68k-pomera` は 2026.12.24.1 と同じです。
+
+### 2026.12.24.1 以前のバージョンを使っている方へ
+
+- おまけはイメージにのみ収録しているため、第6章を遊ぶには新しいイメージを書き込む必要があります。書き込むと SD カードの内容はすべて消えるので、事前にホームディレクトリの文書・設定・セーブデータなどをバックアップしてください。
+- 第6章を遊ばない場合は、書き込み直す必要はありません。カーネルやほかのパッケージは `sudo apt update && sudo apt full-upgrade` で更新できます。
+
+### 確認していないこと
+
+- このイメージを SD カードに書き込み、初回起動時の自動設定が完了するかどうかは、実機では確認していません。純正エディタを自動で設定できなかった場合は、ログインしてから `sudo pomera-stock-setup` を実行してください。
+
+### English
+
+- Added `tenmaho6` to the extras: chapter 6 of "Tensei Mahou Shoujo wa Isogashii" (an RPG prototype). Run `tenmaho6` on the console (not under X). It is designed for a gamepad (Logitech F310, sold as Logicool F310 in Japan, in D mode); a keyboard also works. Press BACK or H for help. "NOW LOADING" is shown for about 20 seconds after the start while the music and images are read. To quit, pause with START or Esc, return to the chapter entrance and choose "終わる". The iPhone/iPad version of chapter 6 (version 6.0.0) has been submitted for App Store review (as of December 24, 2026).
+- The `audio` group may now lock up to 512 MB of memory, so that the game can keep its music and images in memory.
+- The kernel (Linux 7.3.11), FDTP, `pomera-stock` and `px68k-pomera` are the same as in 2026.12.24.1. The extras are only in the image; writing a new image replaces everything on the SD card, so back up your home directory first.
+- Not verified on the machine: the automatic setup at the first boot from this image. If the stock editor was not set up, run `sudo pomera-stock-setup` after logging in.
+
 ## [2026.12.24.1] - 2026-12-24
 
 **今後、純正ファームウェアの新しいバージョンが公開されても、純正エディタの初回設定がなるべく止まらないようにした版です。** 2026.12.24 で純正エディタを使えている方は、更新を急ぐ必要はありません。

@@ -3,12 +3,12 @@
 キングジムのポメラ DM250（日本版）で Debian 13（trixie）を動かすための SD カードのイメージです。SD カードに書き込んで挿し、電源を入れれば起動します。
 
 - 中身: Debian 13（trixie、armhf）、独自にビルドした Linux カーネル 7.3.11（LTS〔長期サポート〕版の Linux 7.3 ＋ DM250 用のパッチ）と U-Boot、日本語の表示と入力（ja_JP.UTF-8・日本語のフォント・Mozc・DM250 の JIS 配列。XFCE と fbterm のどちらも半角/全角か Ctrl+Space で切り替え）、XFCE、FDTP 1.22（文章を書くためのツール。推奨設定を適用済み）、pomera-stock（本体の純正エディタと ATOK を Debian のコンソールから使うためのパッケージ。純正のファイルは含みません）。
-- おまけ: `rmp-jukebox`（USB の外部 MIDI 音源で MIDI・RCP などの曲を再生するプレーヤー）、`tenmaho2`・`tenmaho3`・`tenmaho4`・`tenmaho5`（ゲームの試作版）。この SD イメージにのみ収録しています（下の「おまけ」）。
+- おまけ: `rmp-jukebox`（USB の外部 MIDI 音源で MIDI・RCP などの曲を再生するプレーヤー）、`tenmaho2`・`tenmaho3`・`tenmaho4`・`tenmaho5`・`tenmaho6`（ゲームの試作版）。この SD イメージにのみ収録しています（下の「おまけ」）。
 - 対象は **DM250 の日本版だけ**です。US 版（DM250US）・DM200 では使わないでください。
 - 本体の内蔵メモリ（eMMC）には、既定では書き込みません（読み書き可能にした時だけ、文書の領域に書き込みます。下の「内蔵メモリの文書を読み書き可能にする」）。SD カードを抜けば、本体の純正のソフトで起動します。
 - テスト版です。下の「免責」を読んでから使ってください。
 
-バージョン: 2026.12.24.1（Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.24.1 ）
+バージョン: 2026.12.25（Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.25 ）
 
 ## 免責
 
@@ -20,21 +20,21 @@
 
 - **8GB 以上の microSD カード**（4GB のカードには書き込めません）。書き込むとカード内のデータはすべて消去されます。
 - SD カードを読み書きできる PC（Windows・Mac・Linux のどれか）。
-- Release の `pomera-dm250-trixie-2026.12.24.1.img.xz` と `SHA256SUMS`。
+- Release の `pomera-dm250-trixie-2026.12.25.img.xz` と `SHA256SUMS`。
 
 ## ダウンロードしたファイルを検証する（SHA-256）
 
 `SHA256SUMS` には、`.img.xz`（ダウンロードするファイル）と、それを展開した `.img` の 2 行があります。ダウンロードした `.img.xz` のハッシュ値が、`SHA256SUMS` の `.img.xz` の行と同じ事を確認してください。
 
-- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-trixie-2026.12.24.1.img.xz -Algorithm SHA256`
+- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-trixie-2026.12.25.img.xz -Algorithm SHA256`
 - Mac: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 （`--ignore-missing` は、ダウンロードしていない `.img` の行をスキップするためです。）このバージョンのハッシュ値は次のとおりです。
 
 ```
-2b10265afd52e92f1f58d5c6cdf2a4cbeb14607f9bb2cbffa217a2404df856d7  pomera-dm250-trixie-2026.12.24.1.img.xz
-e61fe637652bbf41f41edb86225aa50c28346dfb646dd121ad53683900b99681  pomera-dm250-trixie-2026.12.24.1.img
+8a48c8b2a197fa935b3e9543ee781be9d5be3252fb4acd5fd53ff90263b8876b  pomera-dm250-trixie-2026.12.25.img.xz
+eef2d179c8119f150d9ad9c5d823ded32e7181af4141478eee4c534072a998a7  pomera-dm250-trixie-2026.12.25.img
 ```
 
 ## SD カードへの書き込み方法
@@ -45,7 +45,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 1. Raspberry Pi Imager をインストールして起動します。
 2. 「デバイス」は選ばなくてかまいません（「No filtering」等のままで問題ありません）。
-3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-trixie-2026.12.24.1.img.xz` を選びます。
+3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-trixie-2026.12.25.img.xz` を選びます。
 4. 「ストレージを選ぶ」で、書き込む SD カードを選びます。**容量と名前を見て、ほかのディスクを選んでいない事を確認してください。**
 5. 「OS のカスタマイズ（設定を編集する）」が表示されたら **「いいえ」** を選びます（このイメージは初回起動でユーザー名とパスワードを設定するため、Imager の設定は使いません）。
 6. 書き込みと検証（ベリファイ）が終わったら、SD カードを取り出します。
@@ -54,7 +54,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 ```
 lsblk                          # SD カードのデバイス名（例: /dev/sdX）を容量で確認する
-xz -dc pomera-dm250-trixie-2026.12.24.1.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-trixie-2026.12.25.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### Mac で dd を使う方法
@@ -64,7 +64,7 @@ xz -dc pomera-dm250-trixie-2026.12.24.1.img.xz | sudo dd of=/dev/sdX bs=4M conv=
 ```
 diskutil list                  # SD カードのデバイス名（例: /dev/diskN）を容量で確認する
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-trixie-2026.12.24.1.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-trixie-2026.12.25.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 
@@ -226,13 +226,16 @@ x68-get ch68        # 超連射 68K をダウンロードして起動できる�
 | コマンド名 | 内容 | 動作環境 |
 |---|---|---|
 | `rmp-jukebox` | Retro MIDI Player のポメラ版。USB で接続した外部の MIDI 音源で、MIDI・RCP などの曲を再生する（内蔵音源での再生とネットワーク MIDI には非対応） | コンソール・X（メニューの「マルチメディア」） |
-| `tenmaho2` | 転生魔法少女は忙しい 第2章（横スクロールのシューティング）の試作版 | コンソールだけ |
-| `tenmaho3` | 転生魔法少女は忙しい 第3章（麻雀）の試作版 | コンソールだけ |
-| `tenmaho4` | 転生魔法少女は忙しい 第4章（ローグライク）の試作版。操作は H キーで開くヘルプで確認できる | コンソールだけ |
-| `tenmaho5` | 転生魔法少女は忙しい 第5章（2D 対戦格闘）の試作版。ゲームパッド（Logicool F310 の D モード）での操作を前提にしている。キーボードでも遊べる。操作は BACK ボタンか H キーで開く「遊び方」で確認できる | コンソールだけ |
+| `tenmaho2` | 転生魔法少女は忙しい 第2章（横スクロールのシューティング）の試作版 | コンソールのみ |
+| `tenmaho3` | 転生魔法少女は忙しい 第3章（麻雀）の試作版 | コンソールのみ |
+| `tenmaho4` | 転生魔法少女は忙しい 第4章（ローグライク）の試作版。操作方法は H キーで開くヘルプで確認できる | コンソールのみ |
+| `tenmaho5` | 転生魔法少女は忙しい 第5章（2D 対戦格闘）の試作版。ゲームパッド（Logicool F310 の D モード）での操作を前提としているが、キーボードでも遊べる。操作方法は BACK ボタンか H キーで開く「遊び方」で確認できる | コンソールのみ |
+| `tenmaho6` | 転生魔法少女は忙しい 第6章（RPG）の試作版。ゲームパッド（Logicool F310 の D モード）での操作を前提としているが、キーボードでも遊べる。操作方法は BACK ボタンか H キーで開く「遊び方」で確認できる | コンソールのみ |
 
-- `tenmaho2`・`tenmaho3`・`tenmaho4`・`tenmaho5` は画面に直接描画するため、X（XFCE）上では動作しません（「表示に失敗」と出て止まります）。X を終了してから起動してください。
-- 音は USB オーディオ出力（動作を確認したのは Steinberg UR22C）から出ます。DM250 の USB ポートは 1 つなので、**USB ハブで USB マウスも接続していると、音声にノイズが入る事があります。** 再生中は USB のマウスを抜くか、Bluetooth のマウスを使ってください。
+- `tenmaho2`・`tenmaho3`・`tenmaho4`・`tenmaho5`・`tenmaho6` は画面に直接描画するため、X（XFCE）上では動作しません（「表示に失敗」と出て止まります）。X を終了してから起動してください。
+- 第6章の iPhone・iPad 版（バージョン 6.0.0）は、App Store の審査へ提出済みです（2026 年 12 月 24 日時点）。
+- コンソールでコマンド名を入力すると起動します（例: `tenmaho6`）。ゲームパッドは、セルフパワー（電源付き）の USB ハブを使って接続します（DM250 の USB-C ポートは給電しません）。
+- 音は USB オーディオ出力（動作を確認したのは Steinberg UR22C）から出ます。DM250 の USB ポートは 1 つなので、**USB ハブで USB マウスも接続していると、音声にノイズが入る事があります。** 音を出している間は USB マウスを抜くか、Bluetooth マウスを使ってください。
 - 不要な場合は `sudo apt purge pomera-extras` で削除できます。
 
 ## ssh
