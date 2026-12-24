@@ -10,7 +10,7 @@ The Japanese README ([README.md](README.md)) is the authoritative version.
 - By default, nothing is written to the internal memory (eMMC); only when you make it read-write is the documents area written to (see "Making the internal documents read-write" below). Remove the SD card and the DM250 boots its stock software.
 - This is a test release. Read the disclaimer below first.
 
-Version: 2026.12.24 (Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.24 )
+Version: 2026.12.24.1 (Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.24.1 )
 
 ## Disclaimer
 
@@ -22,21 +22,21 @@ Version: 2026.12.24 (Release: https://github.com/yasoteien/pomera-dm250-image/re
 
 - **A microSD card of 8 GB or larger** (a 4 GB card is too small). Writing the image erases the whole card.
 - A PC that can write SD cards (Windows, macOS, or Linux).
-- `pomera-dm250-trixie-2026.12.24.img.xz` and `SHA256SUMS` from the Release.
+- `pomera-dm250-trixie-2026.12.24.1.img.xz` and `SHA256SUMS` from the Release.
 
 ## Verify the download (sha256)
 
 `SHA256SUMS` has two lines: the `.img.xz` you download and the `.img` inside it. Make sure the hash of your `.img.xz` matches the `.img.xz` line.
 
-- Windows (PowerShell): `Get-FileHash .\pomera-dm250-trixie-2026.12.24.img.xz -Algorithm SHA256`
+- Windows (PowerShell): `Get-FileHash .\pomera-dm250-trixie-2026.12.24.1.img.xz -Algorithm SHA256`
 - macOS: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 (`--ignore-missing` skips the `.img` line, since you do not have that file.) The values for this version:
 
 ```
-34c37b8882e8b4f1077dcf766d4acaac5405d5e63f8c9697967b9edabda72c3a  pomera-dm250-trixie-2026.12.24.img.xz
-1ee9490ce9d7eb2382f86e18495e2196521b3e7c4fcba18845a0ada8d8c8edda  pomera-dm250-trixie-2026.12.24.img
+2b10265afd52e92f1f58d5c6cdf2a4cbeb14607f9bb2cbffa217a2404df856d7  pomera-dm250-trixie-2026.12.24.1.img.xz
+e61fe637652bbf41f41edb86225aa50c28346dfb646dd121ad53683900b99681  pomera-dm250-trixie-2026.12.24.1.img
 ```
 
 ## Writing the SD card
@@ -47,7 +47,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 1. Install and open Raspberry Pi Imager.
 2. You do not need to choose a device ("No filtering" is fine).
-3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-trixie-2026.12.24.img.xz`.
+3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-trixie-2026.12.24.1.img.xz`.
 4. Under "Choose storage", pick the SD card. **Check the size and name so that you do not pick another disk.**
 5. If asked about OS customisation, answer **"No"** (this image asks for a user name and password on its first boot).
 6. When writing and verifying are done, eject the card.
@@ -56,7 +56,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 ```
 lsblk                          # find the SD card (e.g. /dev/sdX) by its size
-xz -dc pomera-dm250-trixie-2026.12.24.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-trixie-2026.12.24.1.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### macOS with dd
@@ -66,7 +66,7 @@ Install `xz` with Homebrew or similar (`brew install xz`).
 ```
 diskutil list                  # find the SD card (e.g. /dev/diskN) by its size
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-trixie-2026.12.24.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-trixie-2026.12.24.1.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 
