@@ -4,7 +4,7 @@
 
 **テスト版です。無保証で、使うのは自己責任です。** キングジム、および ichinomoto 氏が ekesete.net で公開されている DM250 用 Debian 13 イメージとは関係のない、非公式の物です（README の「免責」）。
 
-## [2026.12.25] - 2026-12-25
+## [2026.12.25.1] - 2026-12-25
 
 **おまけ（pomera-extras）に、「転生魔法少女は忙しい」第6章（RPG）を追加しました。**
 
@@ -20,6 +20,7 @@
 ### 変更
 
 - `tenmaho6` が曲や画像のデータをメモリに固定できるように、`audio` グループのメモリロックの上限を 512MB に設定しました（`/etc/security/limits.d/91-pomera-memlock.conf`）。メモリに余裕がない時でも、音が途切れにくくなります。
+- `tenmaho2`〜`tenmaho6` の実行ファイルとデータファイルから、制作用の注釈を取り除きました（ゲームの内容は変わりません）。
 - カーネル（7.3.11）、FDTP、`pomera-stock`、`px68k-pomera` は 2026.12.24.1 と同じです。
 
 ### 2026.12.24.1 以前のバージョンを使っている方へ
@@ -29,7 +30,7 @@
 
 ### 実機で確認したこと
 
-公開の後に、このイメージと同じ材料から作った確認用のイメージを SD カードに書き込み、DM250 の実機で次の動作を確認しました（2026 年 12 月 24 日）。
+確認用のイメージを SD カードに書き込み、DM250 の実機で次の動作を確認しました（2026 年 12 月 24 日。制作用の注釈を取り除く前のもので、そのほかの材料は同じです）。
 
 - 起動と、初回起動時の自動設定（内蔵メモリ・純正辞書・純正エディタ）
 - 再起動、Wi-Fi の接続、XFCE の起動と終了
@@ -37,19 +38,22 @@
 
 ### 確認していないこと
 
+- 制作用の注釈を取り除いた後のイメージは、実機での起動をまだ確認していません。
 - 初回起動時の、ユーザー名・パスワード・Wi-Fi を画面で入力する手順は、このバージョンでは実機で確認していません（手順は 2026.12.24.1 から変えていません）。
 
 ### 問題があった場合
 
-- 純正エディタを自動で設定できなかった場合は、ログインしてから `sudo pomera-stock-setup` を実行してください。そのほかの問題があった場合は、[前のバージョン（2026.12.24.1）](https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.24.1) を使ってください。
+- 純正エディタを自動で設定できなかった場合は、ログインしてから `sudo pomera-stock-setup` を実行してください。そのほかの問題があった場合は、[前のバージョン（2026.12.24.1）](https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.24.1)を使ってください。
 
 ### English
 
 - Added `tenmaho6` to the extras: chapter 6 of "Tensei Mahou Shoujo wa Isogashii" (an RPG prototype). Run `tenmaho6` on the console (not under X). It is designed for a gamepad (Logitech F310, sold as Logicool F310 in Japan, in D mode); a keyboard also works. Press BACK or H for help. "NOW LOADING" is shown for about 20 seconds after the start while the music and images are read. To quit, pause with START or Esc, return to the chapter entrance and choose "終わる". The iPhone/iPad version of chapter 6 (version 6.0.0) has been submitted for App Store review (as of December 24, 2026).
 - The `audio` group may now lock up to 512 MB of memory, so that the game can keep its music and images in memory.
 - The kernel (Linux 7.3.11), FDTP, `pomera-stock` and `px68k-pomera` are the same as in 2026.12.24.1. The extras are only in the image; writing a new image replaces everything on the SD card, so back up your home directory first.
-- Checked on a DM250 after the release, with a test image built from the same materials: booting, the automatic setup at the first boot, rebooting, Wi-Fi, XFCE, the stock editor and starting `tenmaho2` to `tenmaho6`.
-- Not verified on the machine for this version: typing the user name, password and Wi-Fi settings at the first boot (unchanged since 2026.12.24.1). If the stock editor was not set up, run `sudo pomera-stock-setup` after logging in. If you have another problem, use [the previous version (2026.12.24.1)](https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.24.1).
+- Leftover development comments were removed from the executables and data files of `tenmaho2` to `tenmaho6`. The games themselves are unchanged.
+- Checked on a DM250 with a test image made before the comments were removed (the other materials are the same): booting, the automatic setup at the first boot, rebooting, Wi-Fi, XFCE, the stock editor and starting `tenmaho2` to `tenmaho6`.
+- Not verified on the machine: booting this exact image, and typing the user name, password and Wi-Fi settings at the first boot (unchanged since 2026.12.24.1).
+- If the stock editor was not set up, run `sudo pomera-stock-setup` after logging in. If you have another problem, use [the previous version (2026.12.24.1)](https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.24.1).
 
 ## [2026.12.24.1] - 2026-12-24
 
