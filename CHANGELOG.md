@@ -4,6 +4,46 @@
 
 **テスト版です。無保証で、使うのは自己責任です。** キングジム、および ichinomoto 氏が ekesete.net で公開されている DM250 用 Debian 13 イメージとは関係のない、非公式の物です（README の「免責」）。
 
+## [2026.12.24] - 2026-12-24
+
+**ポメラの純正ソフトウェアのバージョンが Ver.1.1.0.0 以外の場合に、純正エディタを使えない不具合を修正しました。** Ver.1.2.0.0、1.3.0.0、1.4.0.0 と、一度もアップデートしていない本体でも、純正エディタと ATOK を Debian のコンソールから使えるようになります。
+
+### 修正
+
+- `pomera-stock` を 1.0.2 に更新しました。1.0.1 では、純正ソフトウェアが Ver.1.1.0.0 以外の本体で `sudo pomera-stock-setup` が中止され、初回起動時の自動設定もできませんでした。キングジムのアップデートを適用すると、純正 OS のシステムファイル（ライブラリやコマンドなど）の中身が変わります。1.0.1 には、照合用のハッシュ値として、Ver.1.1.0.0 のものしか登録していませんでした。
+
+### 変更
+
+- Linux カーネルを 7.3.11 に更新しました（pomera-kernel 2026.12.23）。
+
+### 2026.12.23.1 以前のバージョンを使っている方へ
+
+- イメージを書き込み直す必要はありません。次のコマンドで更新できます。
+
+```
+sudo apt update
+sudo apt full-upgrade
+sudo apt install pomera-stock
+```
+
+- 純正エディタをまだ設定できていない場合は、続けて次のコマンドを 1 回だけ実行してください。5 分ほどかかります。
+
+```
+sudo pomera-stock-setup
+```
+
+### 確認した範囲
+
+- 純正エディタの動作は、Debian 13 版で、純正ソフトウェアが Ver.1.1.0.0 の本体 1 台を使って確認しました。Ver.1.4.0.0（システムファイルは Ver.1.3.0.0 と同じ内容）は、この本体でシステムファイルだけを差し替えて確認しました。Ver.1.2.0.0 と、一度もアップデートしていない本体のシステムファイルは、PC 上のテスト環境だけで確認しています。
+- このイメージを SD カードに書き込み、初回起動時の自動設定が完了するかどうかは、実機では確認していません。自動で設定できなかった場合は、ログインしてから `sudo pomera-stock-setup` を実行してください。
+
+### English
+
+- `pomera-stock` 1.0.2: the setup of the stock editor stopped on every DM250 whose stock software was not Ver. 1.1.0.0. It now also accepts Ver. 1.2.0.0, 1.3.0.0 and 1.4.0.0, and units that have never been updated. Checked on one DM250 with Ver. 1.1.0.0, and on the same unit with the stock OS root file system of 1.4.0.0 (the same as 1.3.0.0); the others only in a test environment on a PC.
+- Linux kernel 7.3.11 (pomera-kernel 2026.12.23).
+- No need to rewrite the card: `sudo apt update && sudo apt full-upgrade && sudo apt install pomera-stock && sudo pomera-stock-setup`.
+- Not verified on the machine: the automatic setup at the first boot from this image. If it did not work, run `sudo pomera-stock-setup` after logging in.
+
 ## [2026.12.23.1] - 2026-12-23
 
 **ポメラ本体の純正エディタと ATOK を、Debian のコンソールから使えるようになりました。** 初回起動の時に自動で設定されるので、ログインして `pomera` と入力すると純正エディタが開きます。
@@ -29,7 +69,7 @@ sudo pomera-stock-setup
 
 ### 確認していないこと
 
-- このイメージを SD カードに書き込んで、初回起動の自動設定を最後まで通す確認は、実機では行っていません。自動で設定できなかった場合は、ログインしてから `sudo pomera-stock-setup` を実行してください。
+- このイメージを SD カードに書き込み、初回起動時の自動設定が完了することは、実機では確認していません。自動で設定できなかった場合は、ログインしてから `sudo pomera-stock-setup` を実行してください。
 
 ### English
 
