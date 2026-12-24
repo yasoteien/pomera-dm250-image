@@ -15,7 +15,7 @@
   - 起動後、曲や画像の読み込みが終わるまで 20 秒ほど「NOW LOADING」と表示されます。
   - 音は、USB オーディオ機器（動作を確認したのは Steinberg UR22C）から出ます。接続していない場合は、音なしで動きます。
   - 終了するには、START ボタンか Esc キーで一時停止して「第六章の入口へ戻る」を選び、入口の画面で「終わる」を選びます。
-  - 第6章の iPhone・iPad 版（バージョン 6.0.0）は、App Store の審査へ提出済みです（2026 年 12 月 24 日時点）。
+  - 第6章の iPhone・iPad 版は準備中です。
 
 ### 変更
 
@@ -47,7 +47,7 @@
 
 ### English
 
-- Added `tenmaho6` to the extras: chapter 6 of "Tensei Mahou Shoujo wa Isogashii" (an RPG prototype). Run `tenmaho6` on the console (not under X). It is designed for a gamepad (Logitech F310, sold as Logicool F310 in Japan, in D mode); a keyboard also works. Press BACK or H for help. "NOW LOADING" is shown for about 20 seconds after the start while the music and images are read. To quit, pause with START or Esc, return to the chapter entrance and choose "終わる". The iPhone/iPad version of chapter 6 (version 6.0.0) has been submitted for App Store review (as of December 24, 2026).
+- Added `tenmaho6` to the extras: chapter 6 of "Tensei Mahou Shoujo wa Isogashii" (an RPG prototype). Run `tenmaho6` on the console (not under X). It is designed for a gamepad (Logitech F310, sold as Logicool F310 in Japan, in D mode); a keyboard also works. Press BACK or H for help. "NOW LOADING" is shown for about 20 seconds after the start while the music and images are read. To quit, pause with START or Esc, return to the chapter entrance and choose "終わる". The iPhone/iPad version of chapter 6 is in preparation.
 - The `audio` group may now lock up to 512 MB of memory, so that the game can keep its music and images in memory.
 - The kernel (Linux 7.3.11), FDTP, `pomera-stock` and `px68k-pomera` are the same as in 2026.12.24.1. The extras are only in the image; writing a new image replaces everything on the SD card, so back up your home directory first.
 - Leftover development comments were removed from the executables and data files of `tenmaho2` to `tenmaho6`. The games themselves are unchanged.
