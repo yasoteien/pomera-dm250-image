@@ -212,7 +212,7 @@ Only in this SD image (not in the apt repository; they are updated with new imag
 
 - `rmp-jukebox`: Retro MIDI Player for the Pomera. Plays MIDI/RCP songs on an external USB MIDI module (no built-in synthesizer, no network MIDI). Console or X (XFCE menu: Multimedia).
 - `tenmaho2`, `tenmaho3`, `tenmaho4`, `tenmaho5`, `tenmaho6`: prototype games (a side-scrolling shooter, mahjong, a roguelike, a 2D fighting game and an RPG; press H in `tenmaho4`, `tenmaho5` and `tenmaho6` for help). `tenmaho5` and `tenmaho6` are designed for a gamepad (Logitech F310, sold as Logicool F310 in Japan, in D mode); a keyboard also works. Console only; they draw directly to the screen and stop with "表示に失敗" under X.
-- The iPhone/iPad version of chapter 6 is in preparation.
+- Chapter 6 is also in the iPhone/iPad version on the App Store (version 6.0.0 or later).
 - The DM250 has a single USB port, so **a USB mouse can cause crackles in the sound**. Unplug the USB mouse while playing, or use a Bluetooth mouse.
 - Remove them with `sudo apt purge pomera-extras`.
 
