@@ -10,7 +10,7 @@ The Japanese README ([README.md](README.md)) is the authoritative version.
 - By default, nothing is written to the internal memory (eMMC); only when you make it read-write is the documents area written to (see "Making the internal documents read-write" below). Remove the SD card and the DM250 boots its stock software.
 - This is a test release. Read the disclaimer below first.
 
-Version: 2026.12.25.2 (Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.25.2 )
+Version: 2026.12.26 (Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.26 )
 
 Booting and the main features were checked on a DM250 with a test image (see [CHANGELOG.md](CHANGELOG.md) for what was checked).
 
@@ -24,21 +24,21 @@ Booting and the main features were checked on a DM250 with a test image (see [CH
 
 - **A microSD card of 8 GB or larger** (a 4 GB card is too small). Writing the image erases the whole card.
 - A PC that can write SD cards (Windows, macOS, or Linux).
-- `pomera-dm250-trixie-2026.12.25.2.img.xz` and `SHA256SUMS` from the Release.
+- `pomera-dm250-trixie-2026.12.26.img.xz` and `SHA256SUMS` from the Release.
 
 ## Verify the download (sha256)
 
 `SHA256SUMS` has two lines: the `.img.xz` you download and the `.img` inside it. Make sure the hash of your `.img.xz` matches the `.img.xz` line.
 
-- Windows (PowerShell): `Get-FileHash .\pomera-dm250-trixie-2026.12.25.2.img.xz -Algorithm SHA256`
+- Windows (PowerShell): `Get-FileHash .\pomera-dm250-trixie-2026.12.26.img.xz -Algorithm SHA256`
 - macOS: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 (`--ignore-missing` skips the `.img` line, since you do not have that file.) The values for this version:
 
 ```
-02496bd76a91528596473cc2d6ae91a487456893221dd9eed051b29eb6a9e88d  pomera-dm250-trixie-2026.12.25.2.img.xz
-3a257b52a991690115b7457cd9d4e6c951a7a2f804db091720ecb3b8441a33fb  pomera-dm250-trixie-2026.12.25.2.img
+0d7d9b56d77cd00e89d4459afe420919155fafea7efdad068fcf6e8b95b6e998  pomera-dm250-trixie-2026.12.26.img.xz
+9ff0e50199ba31897c0bb4b488ba3822b793cc4136c402349562cef718aa741a  pomera-dm250-trixie-2026.12.26.img
 ```
 
 ## Writing the SD card
@@ -49,7 +49,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 1. Install and open Raspberry Pi Imager.
 2. You do not need to choose a device ("No filtering" is fine).
-3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-trixie-2026.12.25.2.img.xz`.
+3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-trixie-2026.12.26.img.xz`.
 4. Under "Choose storage", pick the SD card. **Check the size and name so that you do not pick another disk.**
 5. If asked about OS customisation, answer **"No"** (this image asks for a user name and password on its first boot).
 6. When writing and verifying are done, eject the card.
@@ -58,7 +58,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 ```
 lsblk                          # find the SD card (e.g. /dev/sdX) by its size
-xz -dc pomera-dm250-trixie-2026.12.25.2.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-trixie-2026.12.26.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### macOS with dd
@@ -68,7 +68,7 @@ Install `xz` with Homebrew or similar (`brew install xz`).
 ```
 diskutil list                  # find the SD card (e.g. /dev/diskN) by its size
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-trixie-2026.12.25.2.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-trixie-2026.12.26.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 
@@ -192,6 +192,7 @@ Right after logging in, the console cannot show Japanese, so messages are in Eng
 - XFCE: xfce4-terminal, Thunar, pavucontrol (volume), blueman (Bluetooth)
 - Audio: fluidsynth, alsa-utils
 - Emulator: px68k-pomera (X68000)
+- Network MIDI: pomera-rtpmidi (RTP-MIDI receiver, off by default)
 
 ## The stock editor and ATOK (pomera-stock)
 
@@ -206,11 +207,26 @@ The Sharp X68000 emulator [px68k-pomera](https://github.com/yasoteien/px68k-pome
 - The included IPL-ROM, CGROM and Human68k 3.02 (not GPL) were released free of charge by Sharp and other rights holders; see `/usr/lib/px68k-pomera/system/許諾条件.txt` for the terms.
 - See `/usr/share/doc/px68k-pomera/README.md` and `MANUAL.md`.
 
+## Network MIDI (RTP-MIDI)
+
+[pomera-rtpmidi](https://github.com/yasoteien/pomera-rtpmidi) turns the Pomera into an RTP-MIDI receiver: songs played on an iPhone, iPad or Mac are played by the USB MIDI sound modules connected to the Pomera. It is updated from the apt repository. **It is off by default, and no port is open until you turn it on.**
+
+```
+pomera-rtpmidi on       # start receiving (only on the network you are on now)
+pomera-rtpmidi off      # stop and close all ports
+pomera-rtpmidi status   # show the state and the destinations
+```
+
+- No password is needed when you are logged in at the Pomera itself. The settings screen of `rmp-jukebox` (F5) has the same switch.
+- Checked senders: Retro MIDI Player Mobile on iPhone and iPad (turn on RTP-MIDI under the experimental features in its settings), and [RTP-MIDI LAN Connect](https://github.com/yasoteien/rtp-midi-lan-connect) on the Mac.
+- **RTP-MIDI has no encryption and no authentication.** While it is on, any device on the same network can connect. Use it only on your home network, and turn it off when you do not use it or take the Pomera out.
+- Ports: two UDP ports for each MIDI output, from 5004 up, and UDP 5353 (mDNS).
+
 ## Extras
 
 Only in this SD image (not in the apt repository; they are updated with new image releases). See `/usr/share/doc/pomera-extras/README.ja.md`.
 
-- `rmp-jukebox`: Retro MIDI Player for the Pomera. Plays MIDI/RCP songs on an external USB MIDI module (no built-in synthesizer, no network MIDI). Console or X (XFCE menu: Multimedia).
+- `rmp-jukebox`: Retro MIDI Player for the Pomera. Plays MIDI/RCP songs on an external USB MIDI module (no built-in synthesizer; RTP-MIDI destinations on the LAN can be used after turning it on in the settings, F5; off by default). Console or X (XFCE menu: Multimedia).
 - `tenmaho2`, `tenmaho3`, `tenmaho4`, `tenmaho5`, `tenmaho6`: prototype games (a side-scrolling shooter, mahjong, a roguelike, a 2D fighting game and an RPG; press H in `tenmaho4`, `tenmaho5` and `tenmaho6` for help). `tenmaho5` and `tenmaho6` are designed for a gamepad (Logitech F310, sold as Logicool F310 in Japan, in D mode); a keyboard also works. Console only; they draw directly to the screen and stop with "表示に失敗" under X.
 - Chapter 6 is also in the iPhone/iPad version on the App Store (version 6.0.0 or later).
 - The DM250 has a single USB port, so **a USB mouse can cause crackles in the sound**. Unplug the USB mouse while playing, or use a Bluetooth mouse.

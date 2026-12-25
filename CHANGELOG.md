@@ -4,6 +4,49 @@
 
 **テスト版です。無保証で、使うのは自己責任です。** キングジム、および ichinomoto 氏が ekesete.net で公開されている DM250 用 Debian 13 イメージとは関係のない、非公式の物です（README の「免責」）。
 
+## [2026.12.26] - 2026-12-26
+
+**ポメラを RTP-MIDI（ネットワーク MIDI）の受信機として使えるようにしました。** iPhone・iPad・Mac で再生した曲を、ポメラに USB でつないだ MIDI 音源で鳴らせます。既定はオフで、オンにするまでポートは開きません。
+
+### すでに使っている方へ
+
+- **受信ツールは、イメージを書き込み直さなくても使えます。** 次のコマンドでインストールしてください。
+
+  ```sh
+  sudo apt update && sudo apt full-upgrade
+  sudo apt install pomera-rtpmidi
+  ```
+
+- `rmp-jukebox` の新しい設定画面は、このイメージにだけ入っています（apt では更新されません）。
+
+### 追加
+
+- `pomera-rtpmidi` 1.0.0。`pomera-rtpmidi on` で受信を始め、`off` で停止します。オンにした時に接続しているネットワークだけで動きます。RTP-MIDI には暗号化も認証もないため、家庭内のネットワークだけで使ってください。使い方は README の「ネットワーク MIDI（RTP-MIDI）」にあります。
+- `rmp-jukebox`: 設定画面（F5）に「ネットワークMIDI（RTP-MIDI）」を追加しました。LAN 内の RTP-MIDI 接続先へ送信する設定（既定はオフ）と、`pomera-rtpmidi` のオン・オフの切り替えができます。
+
+### 変更
+
+- 第3章から第6章のゲーム（`tenmaho3`〜`tenmaho6`）のデータファイルから、ゲームで使用しない制作時のメモを削除しました。ゲームの内容は変わりません。
+- カーネルは 2026.12.25.2 と同じです。
+
+### 実機で確認したこと（2026 年 12 月 26 日）
+
+- Debian 13 の普段使いの SD カードに入れた `pomera-rtpmidi` で、iPhone の Retro MIDI Player Mobile から送った曲が、USB の MIDI インターフェースにつないだ音源で鳴ることを確認しました。オフにすると演奏が止まり、ポートが閉じることと、ポメラ本体のコンソールからパスワードなしで切り替えられることも確認しました。
+
+### 確認していないこと
+
+- このイメージそのものは、SD カードに書き込んで起動する確認をまだしていません。
+- `rmp-jukebox` の新しい設定画面は、PC の Debian 13 で確認しました。ポメラの実機では、まだ確認していません。
+- スリープやハイバネートのまま移動し、別の Wi-Fi につながった時に、受信が自動で止まるかは確認していません。外へ持ち出す時はオフにしてください。
+
+### English
+
+- Added `pomera-rtpmidi` 1.0.0, an RTP-MIDI (network MIDI) receiver: songs played on an iPhone, iPad or Mac are played by the USB MIDI sound modules connected to the Pomera. Off by default, with no ports open until you run `pomera-rtpmidi on`. RTP-MIDI has no encryption and no authentication: use it only on your home network.
+- **You do not need to write the image again to use `pomera-rtpmidi`:** run `sudo apt update && sudo apt full-upgrade`, then `sudo apt install pomera-rtpmidi`.
+- `rmp-jukebox`: the settings screen (F5) now has switches for sending to RTP-MIDI destinations on the LAN (off by default) and for `pomera-rtpmidi`. This part comes only with the image.
+- Removed leftover production notes from the data files of `tenmaho3` to `tenmaho6`. The game content is unchanged. The kernel is the same as in 2026.12.25.2.
+- Not verified: booting this exact image, the new settings screen of `rmp-jukebox` on the Pomera, and whether the receiver stops when a sleeping or hibernating Pomera wakes up on another Wi-Fi network.
+
 ## [2026.12.25.2] - 2026-12-25
 
 **CPU を DM250 の純正の設定より低い電圧で動かしていたため、電圧の設定を修正したカーネル（`pomera-kernel` 2026.12.25）に更新しました。まれに固まる不具合の、有力な原因の候補です。** 再現性の低い不具合のため、原因の確定と解消の確認はまだできていません。

@@ -83,6 +83,10 @@ contained in the Software.
 - pomera-stock 1.0.3（https://github.com/yasoteien/pomera-stock ）は、公開 Release と同じ .deb をそのままインストールしています。ライセンスは MIT です。
 - **純正エディタ・ATOK・電子辞書・フォントは、このイメージには含まれていません。** 初回起動の時に、お使いの本体の内蔵メモリから `/var/lib/pomera-stock` に読み取ります。それらの権利は各権利者にあります。第三者に渡さないでください。
 
+## 6c. RTP-MIDI の受信ツール（pomera-rtpmidi）
+
+- pomera-rtpmidi 1.0.0（https://github.com/yasoteien/pomera-rtpmidi ）は、apt リポジトリで配布しているものと同じ .deb をそのままインストールしています。ライセンスは MIT です。libc crate（MIT）を静的リンクしています。
+
 ## 7. Mozc のキー割り当て
 
 - ユーザーの Mozc の初期設定（`/etc/skel/.config/mozc/config1.db`）は、Mozc 2.29.5160.102 の `ms-ime.tsv`（Copyright 2010-2018 Google Inc.、BSD 3-Clause）に、Ctrl+Space による IME オン/オフを追加した割り当てになっています。Mozc の著作権表示とライセンス本文は `/usr/share/doc/mozc-data/copyright` 等にあります。
