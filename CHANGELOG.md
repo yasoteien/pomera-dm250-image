@@ -6,7 +6,7 @@
 
 ## [2026.12.25.2] - 2026-12-25
 
-**CPU を DM250 の純正の設定より低い電圧で動かしていたため、電圧の設定を修正したカーネル（`pomera-kernel` 2026.12.25）に更新しました。まれに固まる不具合の原因とみています。** 再現性の低い不具合のため、解消したとはまだ断定できません。
+**CPU を DM250 の純正の設定より低い電圧で動かしていたため、電圧の設定を修正したカーネル（`pomera-kernel` 2026.12.25）に更新しました。まれに固まる不具合の、有力な原因の候補です。** 再現性の低い不具合のため、原因の確定と解消の確認はまだできていません。
 
 ### すでに使っている方へ
 
@@ -23,7 +23,7 @@
 
 - CPU の電圧を、純正の設定に 0.05 V を加えた値に変更しました（216〜816 MHz）。これまでは Linux カーネルに含まれる RK3128 の標準の設定をそのまま使っていて、純正より最大 0.1 V 低くなっていました。
 - GPU の最高周波数を 480 MHz から 400 MHz に下げました。RK3128 のデータシートの上限を超えていたためです。純正の上限も 400 MHz です。
-- メモリーなどにも供給される電源（`vdd_logic`）の下限を、0.975 V から 1.050 V に上げました。
+- メモリーなどにも供給される電源（`vdd_logic`）の電圧を、GPU が 200 MHz の時に 0.975 V から 1.050 V に上げました。
 - 電圧の表とグラフ、変更の理由は、[pomera-kernel の変更履歴](https://github.com/yasoteien/pomera-kernel/blob/main/CHANGELOG.md)を参照してください。
 - カーネル以外のパッケージは、2026.12.25.1 と同じです。
 
@@ -39,8 +39,8 @@
 
 ### English
 
-- Updated the kernel to `pomera-kernel` 2026.12.25, which fixes the CPU voltage settings. The CPU ran up to 0.1 V below the stock settings of the DM250, because we used the Linux defaults for the RK3128 as they are. We believe that this is the cause of the rare freezes, but cannot say yet that they are gone. The new values are the stock settings plus 0.05 V (216 to 816 MHz).
-- The maximum GPU frequency is now 400 MHz, the limit in the RK3128 datasheet and in the stock settings (it was 480 MHz). `vdd_logic` no longer goes below 1.050 V.
+- Updated the kernel to `pomera-kernel` 2026.12.25, which fixes the CPU voltage settings. The CPU ran up to 0.1 V below the stock settings of the DM250, because we used the Linux defaults for the RK3128 as they are. This is a strong candidate for the cause of the rare freezes, but neither the cause nor the fix is confirmed yet. The new values are the stock settings plus 0.05 V (216 to 816 MHz).
+- The maximum GPU frequency is now 400 MHz, the limit in the RK3128 datasheet and in the stock settings (it was 480 MHz). `vdd_logic` is now 1.050 V instead of 0.975 V when the GPU runs at 200 MHz.
 - **You do not need to write the image again.** Run `sudo apt update && sudo apt full-upgrade` and reboot. If the DM250 freezes during the update, force the power off and on, run `sudo dpkg --configure -a`, update again and reboot.
 - See the [pomera-kernel changelog](https://github.com/yasoteien/pomera-kernel/blob/main/CHANGELOG.en.md) for the table, the chart and the reasons. The other packages are the same as in 2026.12.25.1.
 - Not verified: booting this exact image.
