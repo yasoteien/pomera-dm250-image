@@ -4,7 +4,48 @@
 
 **テスト版です。無保証で、使うのは自己責任です。** キングジム、および ichinomoto 氏が ekesete.net で公開されている DM250 用 Debian 13 イメージとは関係のない、非公式の物です（README の「免責」）。
 
-## [2026.12.25.1] - 2026-12-25
+## [2026.12.25.2] - 2026-12-25
+
+**CPU を DM250 の純正の設定より低い電圧で動かしていたため、電圧の設定を修正したカーネル（`pomera-kernel` 2026.12.25）に更新しました。まれに固まる不具合の原因とみています。** 再現性の低い不具合のため、解消したとはまだ断定できません。
+
+### すでに使っている方へ
+
+- **イメージを書き込み直す必要はありません。** 次のコマンドで更新し、再起動してください。文書や設定はそのまま残ります。
+
+  ```sh
+  sudo apt update && sudo apt full-upgrade
+  sudo reboot
+  ```
+
+- 更新の途中で DM250 が固まることがあります。10 分以上画面が変わらず、キー操作も受け付けない場合は、電源を強制的に切って入れ直してください。起動後に `sudo dpkg --configure -a` を実行し、もう一度 `sudo apt update && sudo apt full-upgrade` を実行してから再起動してください。
+
+### 変更
+
+- CPU の電圧を、純正の設定に 0.05 V を加えた値に変更しました（216〜816 MHz）。これまでは Linux カーネルに含まれる RK3128 の標準の設定をそのまま使っていて、純正より最大 0.1 V 低くなっていました。
+- GPU の最高周波数を 480 MHz から 400 MHz に下げました。RK3128 のデータシートの上限を超えていたためです。純正の上限も 400 MHz です。
+- メモリーなどにも供給される電源（`vdd_logic`）の下限を、0.975 V から 1.050 V に上げました。
+- 電圧の表とグラフ、変更の理由は、[pomera-kernel の変更履歴](https://github.com/yasoteien/pomera-kernel/blob/main/CHANGELOG.md)を参照してください。
+- カーネル以外のパッケージは、2026.12.25.1 と同じです。
+
+### 実機で確認したこと（2026 年 12 月 25 日）
+
+- 2026.12.25.1 と同じ構成（更新前のカーネル）の確認用イメージで、起動、初回起動時の自動設定、Wi-Fi の接続、再起動を確認しました。
+- 新しいカーネルは、Debian 13 の別の SD カードに入れて、起動、周波数ごとの電圧の設定、大きなパッケージのインストール、`tenmaho6` の起動と終了、再起動を確認しました。
+
+### 確認していないこと
+
+- このイメージそのものは、SD カードに書き込んで起動する確認をまだしていません。
+- 初回起動時の、ユーザー名・パスワード・Wi-Fi を画面で入力する手順は、今回は実機で確認していません（手順は変えていません）。
+
+### English
+
+- Updated the kernel to `pomera-kernel` 2026.12.25, which fixes the CPU voltage settings. The CPU ran up to 0.1 V below the stock settings of the DM250, because we used the Linux defaults for the RK3128 as they are. We believe that this is the cause of the rare freezes, but cannot say yet that they are gone. The new values are the stock settings plus 0.05 V (216 to 816 MHz).
+- The maximum GPU frequency is now 400 MHz, the limit in the RK3128 datasheet and in the stock settings (it was 480 MHz). `vdd_logic` no longer goes below 1.050 V.
+- **You do not need to write the image again.** Run `sudo apt update && sudo apt full-upgrade` and reboot. If the DM250 freezes during the update, force the power off and on, run `sudo dpkg --configure -a`, update again and reboot.
+- See the [pomera-kernel changelog](https://github.com/yasoteien/pomera-kernel/blob/main/CHANGELOG.en.md) for the table, the chart and the reasons. The other packages are the same as in 2026.12.25.1.
+- Not verified: booting this exact image.
+
+## [2026.12.25.1] - 2026-12-24
 
 **おまけ（pomera-extras）に、「転生魔法少女は忙しい」第6章（RPG）を追加しました。**
 
