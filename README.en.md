@@ -1,5 +1,7 @@
 # pomera-dm250-image (Debian 13 SD card image for the Pomera DM250)
 
+**📖 Manual (free PDF, about 39 MB, Japanese only): [pomera-dm250-book](https://github.com/yasoteien/pomera-dm250-book/releases/latest)**. It covers SD card setup, writing, MIDI, games and the kernel.
+
 An SD card image that runs Debian 13 (trixie) on the King Jim Pomera DM250 (Japanese model). Write it to an SD card, insert the card, and power on.
 
 The Japanese README ([README.md](README.md)) is the authoritative version.

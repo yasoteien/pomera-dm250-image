@@ -1,5 +1,7 @@
 # pomera-dm250-image（ポメラ DM250 用の Debian 13 の SD イメージ）
 
+**📖 マニュアル（無料の PDF、約 39MB）: [ポメラ DM250 を Debian で 100 倍活用する本](https://github.com/yasoteien/pomera-dm250-book/releases/latest)**。SD カードの作り方から、執筆、MIDI、ゲーム、カーネルの仕組みまでを、必要な所だけ引けるようにまとめています。
+
 キングジムのポメラ DM250（日本版）で Debian 13（trixie）を動かすための SD カードのイメージです。SD カードに書き込んで挿し、電源を入れれば起動します。
 
 - 中身: Debian 13（trixie、armhf）、独自にビルドした Linux カーネル 7.3.11（LTS〔長期サポート〕版の Linux 7.3 ＋ DM250 用のパッチ）と U-Boot、日本語の表示と入力（ja_JP.UTF-8・日本語のフォント・Mozc・DM250 の JIS 配列。XFCE と fbterm のどちらも半角/全角か Ctrl+Space で切り替え）、XFCE、FDTP 1.22（文章を書くためのツール。推奨設定を適用済み）、pomera-stock（本体の純正エディタと ATOK を Debian のコンソールから使うためのパッケージ。純正のファイルは含みません）。
