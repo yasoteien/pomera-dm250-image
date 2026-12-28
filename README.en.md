@@ -214,7 +214,7 @@ The Sharp X68000 emulator [px68k-pomera](https://github.com/yasoteien/px68k-pome
 
 With a "torne", the digital TV tuner made for the PlayStation 3 in Japan, the DM250 shows One-Seg broadcasts. It works only where Japanese digital terrestrial TV can be received.
 
-- You need the torne itself (checked with the CECH-ZD1 J), a TV aerial cable, a USB hub with its own power supply (the USB-C port of the DM250 does not supply power) and, for sound, a USB audio interface. The PlayStation 3 and a B-CAS card are not needed.
+- You need the torne itself (checked with the CECH-ZD1 J), a TV aerial cable, a USB hub with its own power supply (the USB-C port of the DM250 does not supply power) and, for sound, a USB audio interface. The PlayStation 3 is not needed. A B-CAS card should not be needed either, but running without the card has not been tested.
 - Connect them, then press **Alt+t** in the FDTP file list or run `pomera-torne` on the console. The first start looks for the stations by itself (about three minutes).
 - Up, Down or Enter shows the list of stations; choose with Up and Down, and Enter. Left and Right go to the previous and next station, Shift+Up and Shift+Down change the volume, the number keys choose a station as on a TV remote control (`0` is 10, `-` is 11, `^` is 12), Tab shows the programme guide, menu/help or `h` opens the menu (programme information, sound, volume, settings, quit), and Esc closes what is shown; press it twice to quit.
 - The guide is collected only when you open it. It holds up to 8 days and takes about 30 seconds a station (about 5 minutes for ten); the station you are watching is collected while you watch. There is one tuner, so you cannot watch while it collects the programmes of other stations.
