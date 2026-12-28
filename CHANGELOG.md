@@ -4,6 +4,117 @@
 
 **テスト版です。無保証で、使うのは自己責任です。** キングジム、および ichinomoto 氏が ekesete.net で公開されている DM250 用 Debian 13 イメージとは関係のない、非公式の物です（README の「免責」）。
 
+## [2026.12.29] - 2026-12-29
+
+**PlayStation 3 用の地上デジタルチューナー「torne（トルネ）」をつなぐと、ポメラでワンセグ放送を見られるようになりました。** 映像はワンセグ（320×180）です。フルセグの視聴と録画には対応していません。torne 本体のほかに、テレビのアンテナ線と、セルフパワー（外部給電）の USB ハブが必要です。使い方は README の「テレビ（ワンセグ）」にあります。
+
+**DM250 の SoC（Rockchip RK3128）に内蔵されている動画デコーダーや表示コントローラーなど、これまで未使用だったハードウェアを使えるようにしました。** `rmp-jukebox` で動画付きの曲（RMP 形式、H.264・H.265）を再生できるようになり、FDTP では MP4・MOV の動画を開けるようになりました。FDTP・X68000 エミュレーター・ゲームは、画面表示にかかる CPU や GPU の負荷が減りました。
+
+### すでに使っている方へ
+
+- **イメージを書き込み直さなくても、カーネル・FDTP・`pomera-stock`・`px68k-pomera` は apt で更新できます。** 次のコマンドで更新し、再起動してください。文書や設定はそのまま残ります。
+
+  ```sh
+  sudo apt update && sudo apt full-upgrade
+  sudo reboot
+  ```
+
+- 2026.12.13 より前のイメージには `px68k-pomera` が入っていません。使う場合は `sudo apt install px68k-pomera` でインストールしてください。
+- **`rmp-jukebox` と `tenmaho2`〜`tenmaho6` の新しいバージョンは、このイメージにだけ入っています。** これらは apt では更新されません。お使いのイメージに入っているバージョンは、カーネルの更新後もそのまま使えます。新しいバージョンを使うには、このイメージを SD カードに書き込んでください（SD カードの内容はすべて消えます。先に文書をバックアップしてください）。
+
+| 項目 | apt で更新 | このイメージの書き込み |
+|---|---|---|
+| `pomera-kernel` 2026.12.29（ハードウェアのドライバー、連続メモリ 96MB） | ○ | ○ |
+| FDTP 1.23（動画再生には、カーネルの更新も必要） | ○ | ○ |
+| ワンセグの視聴（`pomera-torne` 1.0.0。カーネルの更新も必要） | ○（`sudo apt install pomera-torne` でインストール。Alt+t で起動するには、`~/.fdtprc` に `bind @t EXEC "pomera-torne"` と書く） | ○ |
+| `pomera-stock` 1.0.4 | ○ | ○ |
+| `px68k-pomera` 2026.12.29 | ○ | ○ |
+| XFCE の影と半透明の効果をオフにする設定 | ×（下の「変更」にある設定項目のチェックを外すと、オフにできます） | ○（新しく作るユーザー） |
+| `rmp-jukebox` 1.7.0（動画再生など） | × | ○ |
+| `tenmaho2`〜`tenmaho6` の描画の改善 | × | ○ |
+| サンプル曲「ページをめくれば」 | ×（[GitHub](https://github.com/yasoteien/RetroMIDIPlayer-Samples) で配布） | ○ |
+
+### 追加
+
+- `pomera-torne` 1.0.0: torne で受信したワンセグ放送を、コンソールの全画面で見るためのソフトです。映像は SoC の動画デコーダーで再生し、音は USB オーディオ機器から出します。局は、画面の一覧か数字キー（テレビのリモコンと同じ番号）で選びます。最大 8 日分の番組表も表示できます。
+- FDTP: ファイル一覧で Alt+t を押すと `pomera-torne` が起動するように、初期設定（`/etc/fdtprc`）を追加しました。
+- `pomera-kernel` 2026.12.29: torne のドライバーを追加しました（[torne_drv](https://github.com/mihalinn/torne_drv) を DM250 用に修正したもの）。
+- `pomera-kernel` 2026.12.29: 次のハードウェアのドライバーを追加しました。必要になった時に自動で使われるので、設定は不要です。
+  - H.264・MPEG-2・VP8・JPEG のデコーダー（VPU）と、H.265 のデコーダー
+  - 画像の拡大・縮小、合成、塗りつぶしを行う 2D アクセラレーター（RGA）
+  - 表示コントローラー（VOP）の機能（BT.709 の色変換、半透明合成の方式の指定、ガンマテーブル）
+- FDTP 1.23: ファイル一覧で動画ファイル（`.mp4`・`.mov`・`.m4v`）を選んで v キーか Enter キーを押すと、全画面で再生できるようになりました。H.264 と H.265（8 ビット、1920×1080 まで）に対応しています。約 12 秒先まで読み込みながら再生するので、SD カードへの書き込み中でも映像が止まりにくくなっています。
+- FDTP 1.23: キーに好きなソフトの起動を割り当てられるようにしました。設定ファイル `~/.fdtprc` に `bind キー EXEC "コマンド"` の形で書きます。例えば、コマンドを `x68` にすると X68000 エミュレーターが起動し、終了すると一覧に戻ります。
+- `rmp-jukebox` 1.7.0: RMP 形式の動画（H.264・H.265）の再生に対応しました（これまでのイメージでは非対応）。
+- `rmp-jukebox` 1.7.0: 起動時に動画と歌詞の画面で始める `--wrd` オプションを追加しました。
+- `rmp-jukebox` 1.7.0: サンプル曲「ページをめくれば」（約 1 分 50 秒、H.265 の動画と歌声つき）を `/opt/rmp-jukebox/songs/` に収録しました。使い方は README の「おまけ」にあります。
+
+### 変更
+
+- FDTP 1.23: 画面の表示を GPU から表示コントローラーに切り替え、画像の表示とスクロールの処理を軽くしました。USB オーディオ機器が応答しなくなった時に、読み上げの処理で画面の操作が止まらないようにしました。
+- `px68k-pomera` 2026.12.29: 画面の拡大と表示を、GPU から表示コントローラーに切り替えました。拡大の見え方は、これまでと同じです。なめらかに拡大するオプションも追加しました（例: `X68OPTS="--scale smooth" x68 ch68`）。
+- `rmp-jukebox` 1.7.0: 動画と歌詞の画面を閉じても、曲に付いている歌声が鳴り続けるようにしました。USB オーディオ機器が応答しなくなった時は、演奏を続けたまま自動でつなぎ直します。
+- `tenmaho2`〜`tenmaho6`: 画面に変化がない間は再描画しないようにしました。`tenmaho4`（第4章）と、`tenmaho6`（第6章）のフィールドやボス戦などでは、背景を 75% の解像度で描画して拡大します（文字とウィンドウの解像度は変わりません）。
+- XFCE: ウィンドウの影と半透明の効果を、初期設定でオフにしました（ウィンドウを動かす時の GPU と CPU の負荷が減ります）。オンに戻すには、設定マネージャーの「ウィンドウマネージャー（詳細）」で、「コンポジット処理」タブの「ディスプレイのコンポジット処理を有効にする」にチェックを入れます。
+- `pomera-stock` 1.0.4: 純正エディタの画面表示の処理を軽くしました。
+- 動画デコーダーなどが使用する連続メモリを、64MB から 96MB に増やしました。未使用の間は、通常のメモリとして利用されます。
+
+### 修正
+
+- `pomera-kernel` 2026.12.29: CPU がメモリに大量のデータを一度に書き込んだ時などに、画面の表示が一瞬、縦にずれることがある問題を修正しました。
+- `pomera-stock` 1.0.4: 純正エディタで速く入力した時に、文字が抜けることがある問題を修正しました。「っ」「ん」や Enter キーなど、同じキーを素早く 2 回押した時に起きやすい問題でした。
+- FDTP 1.23: アニメーション GIF が 1 秒に 1 コマしか進まない不具合を修正しました。
+- `px68k-pomera` 2026.12.29: FD に書き込んだ内容が、エミュレーターを終了すると失われる問題を修正しました。終了時や FD の入れ替え時に、FD イメージへ保存します。D88 形式の FD イメージをフォーマットすると、使用できなくなる問題も修正しました。
+
+### 実機で確認したこと
+
+- torne のドライバー（`pomera-kernel` 2026.12.29）: torne をつなぐと自動で読み込まれることを確認しました。60 秒間の受信でデータの抜けはなく、同じ USB ハブにつないだ Steinberg UR22C で同時に音声を再生しても、再生の遅れはありませんでした（無音のデータで、1 回ずつ測定）。
+- `pomera-torne` 1.0.0: 受信できた 10 局の視聴と切り替え（映像が出るまで約 2.5〜4.3 秒）、局の自動検索（約 3 分）、番組表の取得（10 局で約 5 分、最大 8 日分）、スリープからの復帰（約 6 秒で受信を自動的に再開。2 回）、FDTP からの Alt+t による起動と、終了を確認しました。開発中のバージョンでは、8 分間の連続再生でコマ落ちが 1 回、音の途切れはありませんでした。
+
+- このイメージと同じ構成の確認用イメージを SD カードに書き込み、起動、初回起動時の自動設定、Wi-Fi の接続、再起動を確認しました。FDTP の動画再生、サンプル曲の再生、`px68k-pomera` と XFCE の起動、`apt update` も確認しました。
+
+次の結果は、検証用の SD カード（Debian 13）に各パッケージのファイルを入れて確認したものです。
+
+- `pomera-kernel` 2026.12.29: apt での 2026.12.25 からの更新、前のカーネルへの切り戻し、ハイバネートからの復帰ができることを確認しました。H.264 と H.265 の 720p の動画をハードウェアでデコードした結果は、CPU でデコードした結果と全フレームで一致しました。
+- FDTP 1.23: H.264 と H.265 の 1920×1080・30fps の動画を、フレームの欠落なしで再生できることを確認しました（CPU 使用率は 4 コアの合計 400% のうち 5% 以下。縦向きの動画は約 150%）。再生中にサスペンドしても、復帰後に再生を続けられます。SD カードへの書き込みが続くと、映像が数秒止まることがあります。
+- `rmp-jukebox` 1.7.0: SC-88Pro と Steinberg UR22C を接続し、サンプル曲「ページをめくれば」を動画と歌声つきで最後まで再生できることを確認しました。
+- `pomera-stock` 1.0.4: 約 3 万字の文書の編集と保存、入力中の強制終了、変換しながらの速い入力（毎秒約 14 打）で、文書が壊れず、文字が抜けないことを確認しました。
+- XFCE: 影と半透明の効果をオフにした設定で起動することを確認しました。
+- `px68k-pomera` 2026.12.29: 1 フレームあたりの CPU 時間が、2026.12.21 と比べて約 33〜54% 短くなりました（超連射 68K と RC-System、16MHz と 33MHz）。表示の乱れがないこと、FD へ保存できること、終了後に画面が元に戻ることも確認しました。
+
+### 確認していないこと
+
+- `pomera-torne`: チューナーと USB オーディオ機器の抜き差し、1 時間以上の視聴、二か国語放送の副音声への切り替え、Debian 14 の実機での動作、受信を試した地域以外での受信、UR22C 以外の USB オーディオ機器での動作は、確認していません。
+- `tenmaho2`〜`tenmaho6` の新しいバージョンは、最初から最後まで通しての動作確認はしていません。
+
+### 既知の問題
+
+- torne と USB オーディオ機器（Steinberg UR22C）を同じ USB ハブにつないで使った際、両方が同時に応答しなくなったことが 1 回あります。原因は調査中です。
+- USB オーディオ機器の Steinberg UR22C が応答しなくなり、音が出なくなることがあります。以前のバージョンでも起きていて、原因は調査中です。DM250 をサスペンドして復帰させると、使えるようになったことがあります。
+
+### 制限事項
+
+- FDTP の動画再生では、映像だけを表示します。音声は出ません。10 ビットや HDR の動画、フラグメント形式の MP4 は開けません。
+- FDTP の動画再生はコンソール用です。X（XFCE）で起動した FDTP からは開けません。
+- Firefox などのブラウザの動画再生には、動画デコーダーは使われません。
+
+### English
+
+- **With a "torne", the digital TV tuner made for the PlayStation 3 in Japan, the DM250 can now show One-Seg broadcasts** (`pomera-torne` 1.0.0; Alt+t in the FDTP file list). The picture is One-Seg (320x180). Full-Seg and recording are not supported. You need the torne itself, a TV aerial cable and a USB hub with its own power supply. Checked on a DM250 with a test card (Debian 13): the driver loads by itself, 60 seconds were received without losing data, and a UR22C on the same hub played (silent) sound at the same time without delay. `pomera-torne` 1.0.0 showed the ten stations received there (2.5 to 4.3 seconds to the picture), found them by itself in about 3 minutes, collected their guide in about 5 minutes and went on by itself about 6 seconds after sleep. Not checked: unplugging the tuner or the sound interface, more than an hour of watching, the second language of a bilingual broadcast, other sound interfaces than the UR22C, and Debian 14 on the machine.
+- The kernel now has drivers for circuits of the DM250's SoC (Rockchip RK3128) that were not used before: the H.264/MPEG-2/VP8/JPEG decoder (VPU), the H.265 decoder, the 2D accelerator (RGA), and more features of the display controller (VOP). The contiguous memory pool grew from 64MB to 96MB.
+- **You do not need to write the image again for the kernel, FDTP 1.23, `pomera-stock` 1.0.4 and `px68k-pomera` 2026.12.29:** run `sudo apt update && sudo apt full-upgrade`, then reboot.
+- **The new `rmp-jukebox` and `tenmaho2` to `tenmaho6` come only with this image** and are not updated by apt. The versions in your current image keep working after the kernel update.
+- FDTP can now open videos (`.mp4`, `.mov`, `.m4v`; H.264 or H.265, 8 bit, up to 1920x1080) from its file list with v or Enter. Pictures only, no sound, and only on the console, not under X. HDR, 10-bit and fragmented files are not supported. The new kernel is required. It reads about 12 seconds ahead, but a video may still stop for a few seconds while the SD card is being written to for long. Keys can also be set to start a program of your choice (`bind KEY EXEC "command"` in `~/.fdtprc`); the list comes back when it ends.
+- `rmp-jukebox` 1.7.0 now plays the videos in RMP songs (H.264 and H.265); the copy in earlier images could not play videos. The vocals of a song now go on when the video and lyrics screen is closed, `--wrd` starts with that screen, and a USB audio interface that stops responding is reopened while the song goes on. A sample song with H.265 video and vocals is in `/opt/rmp-jukebox/songs/`.
+- FDTP and `px68k-pomera` now draw through the display controller instead of the GPU. The X68000 screen looks the same as before; a smooth scaling option was added (`X68OPTS="--scale smooth" x68 ch68`). The games skip redrawing when nothing changes; chapter 4 and parts of chapter 6 draw the background at 75% resolution and scale it up (text and windows stay at full resolution).
+- A check image with the same packages as this one was written to an SD card and started on a DM250: the setup of the first start, Wi-Fi, a restart, a video in FDTP, the sample song, `px68k-pomera`, XFCE and `apt update` all worked.
+- Checked on a DM250 with a test card (Debian 13) and the files of each package: updating to `pomera-kernel` 2026.12.29 and going back, hibernation, hardware decoding of 720p H.264 and H.265 with every frame identical to decoding on the CPU; FDTP 1.23 playing 1920x1080 30 fps videos without dropped frames (at most 5% of the 400% of the four cores, about 150% for upright videos), also across a suspend; `pomera-stock` 1.0.4 keeping documents intact and losing no letters at about 14 keys a second; `rmp-jukebox` playing the sample song to the end with its video and vocals. `px68k-pomera` 2026.12.29 used about 33 to 54% less CPU time per frame than 2026.12.21 (Cho Ren Sha 68K and RC-System, 16MHz and 33MHz), with no display glitches, and saved to floppy disk images.
+- XFCE: window shadows and transparency are now off by default for new users (Settings Manager, Window Manager Tweaks, Compositor).
+- Fixed: letters could get lost when typing fast in the stock editor (`pomera-stock` 1.0.4), above all when the same key was pressed twice quickly; the picture could be shown too low for a moment when the CPU wrote a large area of memory at once (`pomera-kernel` 2026.12.29); animated GIFs in FDTP advanced only once a second. In `px68k-pomera`, data written to a floppy disk was lost when the emulator was closed, and formatting a D88 image made it unusable.
+- Known issue: a torne and the USB audio interface Steinberg UR22C on the same USB hub stopped responding together once. The cause is not known yet.
+- Known issue: the USB audio interface Steinberg UR22C sometimes stops responding. This also happens with earlier versions. Suspending and resuming the DM250 has brought it back.
+- Not verified: playing the new `tenmaho2` to `tenmaho6` from beginning to end. Web browsers do not use the video decoders.
+
 ## [2026.12.26] - 2026-12-26
 
 **ポメラを RTP-MIDI（ネットワーク MIDI）の受信機として使えるようにしました。** iPhone・iPad・Mac で再生した曲を、ポメラに USB でつないだ MIDI 音源で鳴らせます。既定はオフで、オンにするまでポートは開きません。

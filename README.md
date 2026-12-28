@@ -4,13 +4,14 @@
 
 キングジムのポメラ DM250（日本版）で Debian 13（trixie）を動かすための SD カードのイメージです。SD カードに書き込んで挿し、電源を入れれば起動します。
 
-- 中身: Debian 13（trixie、armhf）、独自にビルドした Linux カーネル 7.3.11（LTS〔長期サポート〕版の Linux 7.3 ＋ DM250 用のパッチ）と U-Boot、日本語の表示と入力（ja_JP.UTF-8・日本語のフォント・Mozc・DM250 の JIS 配列。XFCE と fbterm のどちらも半角/全角か Ctrl+Space で切り替え）、XFCE、FDTP 1.22（文章を書くためのツール。推奨設定を適用済み）、pomera-stock（本体の純正エディタと ATOK を Debian のコンソールから使うためのパッケージ。純正のファイルは含みません）。
-- おまけ: `rmp-jukebox`（USB の外部 MIDI 音源で MIDI・RCP などの曲を再生するプレーヤー）、`tenmaho2`・`tenmaho3`・`tenmaho4`・`tenmaho5`・`tenmaho6`（ゲームの試作版）。この SD イメージにのみ収録しています（下の「おまけ」）。
+- 中身: Debian 13（trixie、armhf）、独自にビルドした Linux カーネル 7.3.11（LTS〔長期サポート〕版の Linux 7.3 ＋ DM250 用のパッチ）と U-Boot、日本語の表示と入力（ja_JP.UTF-8・日本語のフォント・Mozc・DM250 の JIS 配列。XFCE と fbterm のどちらも半角/全角か Ctrl+Space で切り替え）、XFCE、FDTP 1.23（文章を書くためのツール。推奨設定を適用済み）、pomera-stock（本体の純正エディタと ATOK を Debian のコンソールから使うためのパッケージ。純正のファイルは含みません）。
+- テレビ: PlayStation 3 用の地上デジタルチューナー「torne」をつなぐと、ワンセグ放送を見られます（別売りの torne・アンテナ線・セルフパワー（外部給電）の USB ハブが必要。下の「テレビ（ワンセグ）」）。
+- おまけ: `rmp-jukebox`（USB の外部 MIDI 音源で MIDI・RCP などの曲を再生するプレーヤー。動画付きの曲にも対応）、`tenmaho2`・`tenmaho3`・`tenmaho4`・`tenmaho5`・`tenmaho6`（ゲームの試作版）。この SD イメージにのみ収録しています（下の「おまけ」）。
 - 対象は **DM250 の日本版だけ**です。US 版（DM250US）・DM200 では使わないでください。
 - 本体の内蔵メモリ（eMMC）には、既定では書き込みません（読み書き可能にした時だけ、文書の領域に書き込みます。下の「内蔵メモリの文書を読み書き可能にする」）。SD カードを抜けば、本体の純正のソフトで起動します。
 - テスト版です。下の「免責」を読んでから使ってください。
 
-バージョン: 2026.12.26（Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.26 ）
+バージョン: 2026.12.29（Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.29 ）
 
 起動と主な機能の動作は、確認用のイメージを使い、DM250 の実機で確認しています（範囲は [CHANGELOG.md](CHANGELOG.md) を参照してください）。
 
@@ -24,21 +25,21 @@
 
 - **8GB 以上の microSD カード**（4GB のカードには書き込めません）。書き込むとカード内のデータはすべて消去されます。
 - SD カードを読み書きできる PC（Windows・Mac・Linux のどれか）。
-- Release の `pomera-dm250-trixie-2026.12.26.img.xz` と `SHA256SUMS`。
+- Release の `pomera-dm250-trixie-2026.12.29.img.xz` と `SHA256SUMS`。
 
 ## ダウンロードしたファイルを検証する（SHA-256）
 
 `SHA256SUMS` には、`.img.xz`（ダウンロードするファイル）と、それを展開した `.img` の 2 行があります。ダウンロードした `.img.xz` のハッシュ値が、`SHA256SUMS` の `.img.xz` の行と同じ事を確認してください。
 
-- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-trixie-2026.12.26.img.xz -Algorithm SHA256`
+- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-trixie-2026.12.29.img.xz -Algorithm SHA256`
 - Mac: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 （`--ignore-missing` は、ダウンロードしていない `.img` の行をスキップするためです。）このバージョンのハッシュ値は次のとおりです。
 
 ```
-0d7d9b56d77cd00e89d4459afe420919155fafea7efdad068fcf6e8b95b6e998  pomera-dm250-trixie-2026.12.26.img.xz
-9ff0e50199ba31897c0bb4b488ba3822b793cc4136c402349562cef718aa741a  pomera-dm250-trixie-2026.12.26.img
+878202c39e0c3385c68dfd195ac8a5c6b27a3640d299de6c6d76f044e02df06c  pomera-dm250-trixie-2026.12.29.img.xz
+2d127581ab189b4cc8350ce4428f8e4e71fa5145287db646e05d83fb64ab717c  pomera-dm250-trixie-2026.12.29.img
 ```
 
 ## SD カードへの書き込み方法
@@ -49,7 +50,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 1. Raspberry Pi Imager をインストールして起動します。
 2. 「デバイス」は選ばなくてかまいません（「No filtering」等のままで問題ありません）。
-3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-trixie-2026.12.26.img.xz` を選びます。
+3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-trixie-2026.12.29.img.xz` を選びます。
 4. 「ストレージを選ぶ」で、書き込む SD カードを選びます。**容量と名前を見て、ほかのディスクを選んでいない事を確認してください。**
 5. 「OS のカスタマイズ（設定を編集する）」が表示されたら **「いいえ」** を選びます（このイメージは初回起動でユーザー名とパスワードを設定するため、Imager の設定は使いません）。
 6. 書き込みと検証（ベリファイ）が終わったら、SD カードを取り出します。
@@ -58,7 +59,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 ```
 lsblk                          # SD カードのデバイス名（例: /dev/sdX）を容量で確認する
-xz -dc pomera-dm250-trixie-2026.12.26.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-trixie-2026.12.29.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### Mac で dd を使う方法
@@ -68,7 +69,7 @@ xz -dc pomera-dm250-trixie-2026.12.26.img.xz | sudo dd of=/dev/sdX bs=4M conv=fs
 ```
 diskutil list                  # SD カードのデバイス名（例: /dev/diskN）を容量で確認する
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-trixie-2026.12.26.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-trixie-2026.12.29.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 
@@ -185,11 +186,12 @@ sudo mount -o uid=$(id -u),gid=$(id -g) /mnt/sd
 
 ### 収録している主なソフトウェア
 
+- 動画再生: FDTP（ファイル一覧で MP4・MOV を選んで v キー。H.264・H.265 に対応、映像のみ。コンソール専用）
 - 文章を書く: FDTP、pomera-stock（純正エディタ）、vim、emacs、nkf
 - ネットワーク: NetSurf（ブラウザ）、curl、wget、git、rsync、ssh、cifs-utils（Windows の共有フォルダ）
 - ファイルの圧縮と展開: zip、unzip、unar、lhasa、bzip2
 - ターミナル・CLI ツール: fbterm、tmux、screen、htop、fdclone
-- XFCE: xfce4-terminal、Thunar、pavucontrol（音量）、blueman（Bluetooth）
+- XFCE: xfce4-terminal、Thunar、pavucontrol（音量）、blueman（Bluetooth）。ウィンドウの影と半透明の効果は、初期設定でオフです（設定マネージャーの「ウィンドウマネージャー（詳細）」→「コンポジット処理」で変更できます）
 - オーディオ: fluidsynth、alsa-utils
 - ネットワーク MIDI: pomera-rtpmidi（RTP-MIDI の受信。既定はオフ）
 - エミュレータ: px68k-pomera（X68000）
@@ -224,6 +226,52 @@ x68-get ch68        # 超連射 68K をダウンロードして起動できる�
 - 収録している IPL-ROM・CGROM・Human68k 3.02 は、シャープ株式会社ほか権利者各社が無償公開したソフトウェアです。利用条件は `/usr/lib/px68k-pomera/system/許諾条件.txt` のとおりです。
 - 詳しい使い方は `/usr/share/doc/px68k-pomera/` の `README.md` と `MANUAL.md` を参照してください。
 
+## テレビ（ワンセグ）
+
+PlayStation 3 用の地上デジタルチューナー「torne（トルネ）」をつなぐと、ポメラの画面でワンセグ放送を見られます。
+
+**必要なもの**
+
+- torne 本体（動作を確認した型番: CECH-ZD1 J）。PlayStation 3 と B-CAS カードは不要です。
+- テレビのアンテナ線（壁のアンテナ端子などに接続）。ワンセグ用のアンテナは torne に付いていません。
+- セルフパワー（外部給電）の USB ハブ。DM250 の USB-C ポートは給電しないので、torne を直接つないでも動きません。
+- 音を出す場合は USB オーディオ機器。
+
+**使い方**
+
+1. torne にアンテナ線をつなぎ、USB ハブを通して DM250 に接続します。
+2. コンソールの FDTP のファイル一覧で **Alt+t** を押すか、コンソールで `pomera-torne` と入力します。
+3. 初めて起動した時は、受信できる局を自動で検索します（約 3 分）。見つかった局は保存されるので、次からはすぐに視聴できます。
+
+画面に表示される局の一覧から選べるので、矢印キー・Enter・Esc だけで操作できます。
+
+| キー | 動作 |
+|---|---|
+| ↑ ↓、Enter | 局の一覧を表示する。↑ ↓ で選び、Enter で切り替える |
+| ← → | 前の局、次の局 |
+| Shift+↑ ↓ | 音量 |
+| `1`〜`9`、`0`、`-`、`^` | 局を選ぶ（テレビのリモコンと同じ番号。`0` は 10、`-` は 11、`^` は 12） |
+| Tab | 番組表 |
+| menu/help または `h` | メニュー（番組の情報、音声、音量、消音、設定、終了、数字キーと局の対応） |
+| Backspace | 直前に見ていた局に戻る |
+| `i`、`o`、`m`、F5 | 番組の情報、音声の切り替え、消音、設定（メニューからも選べる） |
+| Esc | 表示を閉じる。映像だけの時は、2 回押すと終了 |
+
+- 同じ番号の局が 2 つある場合は、受信状態のよい方がその番号になり、もう一方は空いている番号（10 から 12）になります。設定で入れ替えられます。
+- 番組表の取得は、選んだ時だけ行います。最大 8 日分で、1 局に約 30 秒かかります（10 局で約 5 分）。見ている局の分は、テレビを見たまま取得できます。チューナーは 1 つなので、ほかの局の番組表を取得している間は、テレビを見られません。
+- 二か国語放送は、最初は主音声だけを再生します。副音声にはメニューの「音声」（または `o` キー）で切り替えます。
+
+**できないこと**
+
+- 映像はワンセグ（320×180）だけです。フルセグの視聴、録画、字幕、データ放送には対応していません。
+- 画面に直接描画するため、X（XFCE）上では動作しません。
+
+スリープから復帰すると、数秒で受信を自動で再開します。受信中に torne を抜いた場合も、挿し直すと再開する仕様ですが、実機では確認していません。
+
+FDTP の説明書には、Alt+t で X68000 エミュレーターを起動する例があります。このイメージでは Alt+t をテレビの起動に割り当てているため、例を試す時は、`~/.fdtprc` で別のキーを割り当ててください。
+
+テレビの受信契約については、NHK の案内を確認してください。
+
 ## ネットワーク MIDI（RTP-MIDI）
 
 ポメラを RTP-MIDI の受信機にするツール [pomera-rtpmidi](https://github.com/yasoteien/pomera-rtpmidi) を収録しています。iPhone・iPad・Mac で再生した曲の演奏データを Wi-Fi で受け取り、ポメラに USB でつないだ MIDI 音源を鳴らします。apt リポジトリから更新できます。
@@ -248,7 +296,7 @@ pomera-rtpmidi status   # 現在の状態と、MIDI 出力の一覧を表示す�
 
 | コマンド名 | 内容 | 動作環境 |
 |---|---|---|
-| `rmp-jukebox` | Retro MIDI Player のポメラ版。USB で接続した外部の MIDI 音源で、MIDI・RCP などの曲を再生する（内蔵音源での再生には非対応）。設定画面（F5）で RTP-MIDI の送信をオンにすると、LAN 内の RTP-MIDI 接続先も使える（既定はオフ） | コンソール・X（メニューの「マルチメディア」） |
+| `rmp-jukebox` | Retro MIDI Player のポメラ版。USB で接続した外部の MIDI 音源で、MIDI・RCP などの曲を再生する（内蔵音源での再生には非対応）。設定画面（F5）で RTP-MIDI の送信をオンにすると、LAN 内の RTP-MIDI 接続先も使える（既定はオフ）。RMP 形式の動画（H.264・H.265）は、SoC の動画デコーダーで再生する | コンソール・X（メニューの「マルチメディア」） |
 | `tenmaho2` | 転生魔法少女は忙しい 第2章（横スクロールのシューティング）の試作版 | コンソールのみ |
 | `tenmaho3` | 転生魔法少女は忙しい 第3章（麻雀）の試作版 | コンソールのみ |
 | `tenmaho4` | 転生魔法少女は忙しい 第4章（ローグライク）の試作版。操作方法は H キーで開くヘルプで確認できる | コンソールのみ |
@@ -259,6 +307,12 @@ pomera-rtpmidi status   # 現在の状態と、MIDI 出力の一覧を表示す�
 - 第6章は、App Store で配信中の iPhone・iPad 版「転生魔法少女は忙しい」（バージョン 6.0.0 以降）でも遊べます。
 - コンソールでコマンド名を入力すると起動します（例: `tenmaho6`）。ゲームパッドは、セルフパワー（電源付き）の USB ハブを使って接続します（DM250 の USB-C ポートは給電しません）。
 - 音は USB オーディオ出力（動作を確認したのは Steinberg UR22C）から出ます。DM250 の USB ポートは 1 つなので、**USB ハブで USB マウスも接続していると、音声にノイズが入る事があります。** 音を出している間は USB マウスを抜くか、Bluetooth マウスを使ってください。
+- `rmp-jukebox` には、動画と歌声のついたサンプル曲「ページをめくれば」を収録しています。伴奏は GS 音源（SC-88Pro など）、歌声は USB オーディオ機器から出ます。ホームディレクトリの `songs` フォルダからも開けます（初回起動で作成したアカウントの場合）。次のコマンドでも再生できます。
+
+  ```
+  rmp-jukebox -p --wrd /opt/rmp-jukebox/songs/RMP_PageMekureba/rmp_song.mid
+  ```
+
 - 不要な場合は `sudo apt purge pomera-extras` で削除できます。
 
 ## ssh
@@ -281,8 +335,9 @@ root での ssh のログインはできません（`PermitRootLogin no`）。
 sudo apt update && sudo apt full-upgrade
 ```
 
-- FDTP も専用の apt リポジトリ（https://yasoteien.github.io/fdtp-apt/ ）から、この操作で更新されます。
-- カーネルと U-Boot は、yasoteien/pomera-kernel の apt リポジトリ（https://yasoteien.github.io/pomera-kernel-apt/ 、署名つき）から、この操作で更新されます。次の起動で新しいカーネルを 1 回だけ試し、正常なら確定します（詳しくは https://github.com/yasoteien/pomera-kernel ）。
+- **apt で更新されるのは、Debian のパッケージ、カーネル、U-Boot、FDTP、`pomera-stock`、`px68k-pomera`、`pomera-rtpmidi` です。おまけ（`rmp-jukebox`・`tenmaho2`〜`tenmaho6`）は更新されません。** おまけの最新版を使うには、新しいバージョンのイメージを書き込みます。
+- FDTP は専用の apt リポジトリ（https://yasoteien.github.io/fdtp-apt/ ）から、上のコマンドで更新されます。
+- カーネルと U-Boot は、yasoteien/pomera-kernel の apt リポジトリ（https://yasoteien.github.io/pomera-kernel-apt/ 、署名つき）から、上のコマンドで更新されます。次の起動で新しいカーネルを 1 回だけ試し、正常なら確定します（詳しくは https://github.com/yasoteien/pomera-kernel ）。
 - 更新の途中でバッテリーが切れた時は、次の起動で未完了の設定を修復します。修復できなかった時は、ログインの時に対処方法を案内します。
 
 ## 既知の問題・注意事項
@@ -290,7 +345,7 @@ sudo apt update && sudo apt full-upgrade
 - **Wi-Fi は nmtui で設定します。** 項目の移動は **Tab キーと矢印キー**、決定は Enter です（画面にキーの説明は出ません）。後から設定し直す時も `nmtui` を実行します。
 - **DM250 の Wi-Fi は 2.4GHz だけです。** 5GHz のアクセスポイントは一覧に出ません。
 - Bluetooth は初期状態で有効になっています。
-- **ブラウザは NetSurf（軽量ブラウザ）を収録しています。** Firefox はインストールしていません。`sudo apt install firefox-esr` でインストールすると 1〜2 ページなら開けますが重く（1 ページを開くのに約 50 秒、3 ページで約 610MB）、メモリ（1GB）が足りなくなりがちです。
+- **ブラウザは NetSurf（軽量ブラウザ）を収録しています。** Firefox はインストールしていません。`sudo apt install firefox-esr` でインストールすると 1〜2 ページなら開けますが重く（1 ページを開くのに約 50 秒、3 ページで約 610MB）、メモリ（1GB）が足りなくなりがちです。ブラウザの動画再生には、動画デコーダーは使われません。
 - SD カード内のデータとハイバネートのイメージ（swap）は暗号化していません。SD カードを紛失した場合、保存した文書を第三者に読まれるおそれがあります。
 - ユーザーは `input` グループに所属しています（FDTP がキーを直接読むため）。同じユーザーで動くほかのプログラムも、キー入力を読める事になります。
 - FDTP の LocalSend のブラウザ経由の受信は暗号化されていません（自宅の Wi-Fi など、信頼できるネットワークでのみ使ってください）。

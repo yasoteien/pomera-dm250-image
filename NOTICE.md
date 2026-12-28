@@ -15,7 +15,7 @@
 
 ## 3. FDTP
 
-- FDTP 1.22 は https://github.com/yasoteien/fdtp の公開 Release の armhf 用 .deb を、sha256 で照合してそのままインストールしています。ソースとライセンスはそのリポジトリと、イメージの中の `/usr/share/doc/fdtp/copyright` にあります。
+- FDTP 1.23 は https://github.com/yasoteien/fdtp の公開 Release の armhf 用 .deb を、sha256 で照合してそのままインストールしています。ソースとライセンスはそのリポジトリと、イメージの中の `/usr/share/doc/fdtp/copyright` にあります。
 - その .deb に入っている `fdtp-dict`（純正の電子辞書を読むツール）は、ソースを公開していないバイナリです。FDTP の本体とは別のプログラムで、ライセンスも別です（同じ copyright のファイルに書いています）。
 
 ## 4. Wi-Fi と Bluetooth のファームウェア
@@ -67,7 +67,7 @@ contained in the Software.
 
 ## 6. おまけ（pomera-extras）
 
-- `/opt/rmp-jukebox`（Retro MIDI Player の Pomera 版）と `/opt/tenmaho`（転生魔法少女は忙しい 第2章・第3章・第4章・第5章・第6章の試作版。実行ファイル・シナリオ・絵・曲・声）は、yasoteien の著作物です。ソースは含みません。**この SD イメージの一部としてだけ配布します。イメージの外での再配布はお断りします。** 曲は Google の Lyria、声は Irodori-TTS（モデルは MIT）で作り、編集した物です。
+- `/opt/rmp-jukebox`（Retro MIDI Player の Pomera 版）と `/opt/tenmaho`（転生魔法少女は忙しい 第2章・第3章・第4章・第5章・第6章の試作版。実行ファイル・シナリオ・絵・曲・声）は、yasoteien の著作物です。ソースは含みません。**この SD イメージの一部としてだけ配布します。イメージから取り出しての再配布はお断りします（サンプル曲を除く）。** サンプル曲（`/opt/rmp-jukebox/songs/`）は CC BY 4.0 で、[RetroMIDIPlayer-Samples](https://github.com/yasoteien/RetroMIDIPlayer-Samples) と同じものです。作者名を示せば再配布できます。 曲は Google の Lyria、声は Irodori-TTS（モデルは MIT）で作り、編集した物です。
 - `/opt/tenmaho` の実行ファイルは Rust の crate を静的リンクしています。各 crate のライセンスとライセンス本文は `/usr/share/doc/pomera-extras/rust-crates/` にあります。ライセンスは crates.io の表示のとおりで、ほとんどの crate は MIT・Apache-2.0・Zlib・0BSD・Unlicense のうち複数から選べます。そのほか、ogg には BSD-3-Clause が適用され、unicode-ident には MIT か Apache-2.0 に加えて Unicode-3.0 が適用されます。
 - 画面表示用の文字の画像（`/opt/tenmaho` の `glyphs-*` と、第6章の `battle/gen/atlas.png` の数字・文字）は、Noto Sans CJK JP Bold（SIL Open Font License 1.1）から生成しています。ライセンス本文は `/usr/share/doc/fonts-noto-cjk/copyright` にあります。
 - 詳しくは `/usr/share/doc/pomera-extras/copyright` を見てください。
@@ -80,12 +80,18 @@ contained in the Software.
 
 ## 6b. 純正エディタを開くパッケージ（pomera-stock）
 
-- pomera-stock 1.0.3（https://github.com/yasoteien/pomera-stock ）は、公開 Release と同じ .deb をそのままインストールしています。ライセンスは MIT です。
+- pomera-stock 1.0.4（https://github.com/yasoteien/pomera-stock ）は、公開 Release と同じ .deb をそのままインストールしています。ライセンスは MIT です。
 - **純正エディタ・ATOK・電子辞書・フォントは、このイメージには含まれていません。** 初回起動の時に、お使いの本体の内蔵メモリから `/var/lib/pomera-stock` に読み取ります。それらの権利は各権利者にあります。第三者に渡さないでください。
 
 ## 6c. RTP-MIDI の受信ツール（pomera-rtpmidi）
 
 - pomera-rtpmidi 1.0.0（https://github.com/yasoteien/pomera-rtpmidi ）は、apt リポジトリで配布しているものと同じ .deb をそのままインストールしています。ライセンスは MIT です。libc crate（MIT）を静的リンクしています。
+
+## 6d. ワンセグの視聴（pomera-torne と torne のドライバー）
+
+- pomera-torne 1.0.0（https://github.com/yasoteien/pomera-torne ）は、公開 Release と同じ .deb をそのままインストールしています。ライセンスは AGPL-3.0-or-later です。音声のデコードに Debian の FAAD2（libfaad2、GPL-2.0-or-later）を使います。
+- カーネルの torne のドライバーは、mihalinn 氏の torne_drv（https://github.com/mihalinn/torne_drv 、GPL-2.0-only）を、DM250 用に修正したものです。チューナーのチップで動かすコード（`torne_fw_gen.h`）は、coax（https://github.com/Till0196/coax ）の作者が書いたプログラム（Apache-2.0 または GPL-2.0-or-later。ここでは GPL-2.0）から生成したもので、メーカーのファームウェアの複製ではありません。修正を含むソースは pomera-kernel のリポジトリの `torne/` にあります。著作権表示は `/usr/share/doc/pomera-kernel-7.3.11-wk20261228/torne_drv/NOTICE` にあります。
+- 「PlayStation」「PS3」「torne」は、株式会社ソニー・インタラクティブエンタテインメントの商標または登録商標です。このイメージと pomera-torne は同社とは関係のない非公式のもので、同社の承認や支援を受けていません。同社のソフトウェアは含みません。
 
 ## 7. Mozc のキー割り当て
 
@@ -102,10 +108,11 @@ contained in the Software.
 - Debian packages: unmodified Debian 13 (trixie, armhf) packages from the official archive (`main`, `non-free-firmware`). List them with `dpkg-query -W`; licenses are in `/usr/share/doc/<package>/copyright`; sources via `apt-get source` or https://snapshot.debian.org/.
 - Kernel, device tree, U-Boot, pomera-kernel-tools: sources at https://github.com/yasoteien/pomera-kernel (GPL-2.0 / GPL-2.0+ / GPL-2.0-or-later); later updates come from its apt repository.
 - The X68000 emulator px68k-pomera is GPL-2.0 (source: https://github.com/yasoteien/px68k-pomera ); fmgen has its own terms. The included IPL-ROM, CGROM and Human68k 3.02 were released free of charge by Sharp and others and may be used only on Sharp X series machines and their emulators, not for commercial purposes (`/usr/lib/px68k-pomera/system/許諾条件.txt`).
-- Extras (pomera-extras: rmp-jukebox and the tenmaho prototype games) are yasoteien's own binaries and assets, without source, distributed only as part of this SD image (no redistribution outside the image). Rust crate licenses are in `/usr/share/doc/pomera-extras/rust-crates/`. The on-screen glyph images (`glyphs-*`, and the digits and words in chapter 6's `battle/gen/atlas.png`) are made from Noto Sans CJK JP Bold (SIL OFL 1.1; text in `/usr/share/doc/fonts-noto-cjk/copyright`).
+- Extras (pomera-extras: rmp-jukebox and the tenmaho prototype games) are yasoteien's own binaries and assets, without source, distributed only as part of this SD image (no redistribution outside the image). The sample song in `/opt/rmp-jukebox/songs/` is the exception: it is licensed under CC BY 4.0, the same files as in https://github.com/yasoteien/RetroMIDIPlayer-Samples . Rust crate licenses are in `/usr/share/doc/pomera-extras/rust-crates/`. The on-screen glyph images (`glyphs-*`, and the digits and words in chapter 6's `battle/gen/atlas.png`) are made from Noto Sans CJK JP Bold (SIL OFL 1.1; text in `/usr/share/doc/fonts-noto-cjk/copyright`).
 - The Mozc keymap template in `/etc/skel` is based on Mozc 2.29 `ms-ime.tsv` (Google, BSD 3-Clause) with Ctrl+Space added.
-- pomera-stock 1.0.3 (MIT, https://github.com/yasoteien/pomera-stock ): the same .deb as the public release. The stock editor, ATOK, dictionaries and fonts are not in this image; they are read from your own unit at the first boot.
-- FDTP 1.22: the public armhf .deb from https://github.com/yasoteien/fdtp, installed unchanged (checked by sha256). It includes `fdtp-dict`, a separate binary whose source is not published.
+- pomera-torne 1.0.0 (AGPL-3.0-or-later, https://github.com/yasoteien/pomera-torne ) is the same .deb as the public release; it decodes sound with Debian's FAAD2 (GPL-2.0-or-later). The torne driver in the kernel is a modified torne_drv by mihalinn (https://github.com/mihalinn/torne_drv , GPL-2.0-only); the modified source is in `torne/` of the pomera-kernel repository, and the notices are in `/usr/share/doc/pomera-kernel-7.3.11-wk20261228/torne_drv/NOTICE`. "PlayStation", "PS3" and "torne" are trademarks or registered trademarks of Sony Interactive Entertainment Inc. This image is unofficial and not affiliated with or endorsed by the company, and contains none of its software. The code that runs on the chip of the tuner (`torne_fw_gen.h`) is built from programs written by the author of coax (https://github.com/Till0196/coax , Apache-2.0 OR GPL-2.0-or-later, used here under GPL-2.0); it is not a copy of the maker's firmware.
+- pomera-stock 1.0.4 (MIT, https://github.com/yasoteien/pomera-stock ): the same .deb as the public release. The stock editor, ATOK, dictionaries and fonts are not in this image; they are read from your own unit at the first boot.
+- FDTP 1.23: the public armhf .deb from https://github.com/yasoteien/fdtp, installed unchanged (checked by sha256). It includes `fdtp-dict`, a separate binary whose source is not published.
 - Wi-Fi NVRAM and Bluetooth HCD: from Armbian firmware (commit 2a9e1c19460401443267926181191d57e3ff175d); see `/usr/share/doc/pomera-image-firmware/NOTICE` in the image.
 - Boot parts at sector 64: `RK3128_DDR_300M_V2.04.bin` and `rk312xminiloaderall.bin` from rockchip-linux/rkbin commit 97bcee07, packed with U-Boot `mkimage -n rk3128 -T rksd`. Hashes and the rkbin LICENSE are in section 5 above.
 - The image's own scripts and settings: GPL-2.0-or-later by yasoteien; the scripts in the image are the source.
