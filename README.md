@@ -1,6 +1,6 @@
 # pomera-dm250-image（ポメラ DM250 用の Debian 13 の SD イメージ）
 
-**📖 マニュアル（無料の PDF、約 39MB）: [ポメラ DM250 を Debian で 100 倍活用する本](https://github.com/yasoteien/pomera-dm250-book/releases/latest)**。SD カードの作り方から、執筆、MIDI、ゲーム、カーネルの仕組みまでを、必要な所だけ引けるようにまとめています。
+**📖 マニュアル（無料の PDF、約 55MB）: [ポメラ DM250 を Debian で 100 倍活用する本](https://github.com/yasoteien/pomera-dm250-book/releases/latest)**。SD カードの作り方から、執筆、MIDI、ゲーム、カーネルの仕組みまでを、必要な所だけ引けるようにまとめています。
 
 キングジムのポメラ DM250（日本版）で Debian 13（trixie）を動かすための SD カードのイメージです。SD カードに書き込んで挿し、電源を入れれば起動します。
 
@@ -11,7 +11,7 @@
 - 本体の内蔵メモリ（eMMC）には、既定では書き込みません（読み書き可能にした時だけ、文書の領域に書き込みます。下の「内蔵メモリの文書を読み書き可能にする」）。SD カードを抜けば、本体の純正のソフトで起動します。
 - テスト版です。下の「免責」を読んでから使ってください。
 
-バージョン: 2026.12.29（Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.29 ）
+バージョン: 2026.12.31（Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.31 ）
 
 起動と主な機能の動作は、確認用のイメージを使い、DM250 の実機で確認しています（範囲は [CHANGELOG.md](CHANGELOG.md) を参照してください）。
 
@@ -25,21 +25,21 @@
 
 - **8GB 以上の microSD カード**（4GB のカードには書き込めません）。書き込むとカード内のデータはすべて消去されます。
 - SD カードを読み書きできる PC（Windows・Mac・Linux のどれか）。
-- Release の `pomera-dm250-trixie-2026.12.29.img.xz` と `SHA256SUMS`。
+- Release の `pomera-dm250-trixie-2026.12.31.img.xz` と `SHA256SUMS`。
 
 ## ダウンロードしたファイルを検証する（SHA-256）
 
 `SHA256SUMS` には、`.img.xz`（ダウンロードするファイル）と、それを展開した `.img` の 2 行があります。ダウンロードした `.img.xz` のハッシュ値が、`SHA256SUMS` の `.img.xz` の行と同じ事を確認してください。
 
-- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-trixie-2026.12.29.img.xz -Algorithm SHA256`
+- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-trixie-2026.12.31.img.xz -Algorithm SHA256`
 - Mac: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 （`--ignore-missing` は、ダウンロードしていない `.img` の行をスキップするためです。）このバージョンのハッシュ値は次のとおりです。
 
 ```
-878202c39e0c3385c68dfd195ac8a5c6b27a3640d299de6c6d76f044e02df06c  pomera-dm250-trixie-2026.12.29.img.xz
-2d127581ab189b4cc8350ce4428f8e4e71fa5145287db646e05d83fb64ab717c  pomera-dm250-trixie-2026.12.29.img
+39ebf8bdfdea44a4ad6bca8a32cff6ad22269e9938b91e38bea158095738bc2c  pomera-dm250-trixie-2026.12.31.img.xz
+0b13c13424fbefb9384d50719a0bde10053359dc5685a9b75cd97c15d8e91e54  pomera-dm250-trixie-2026.12.31.img
 ```
 
 ## SD カードへの書き込み方法
@@ -50,7 +50,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 1. Raspberry Pi Imager をインストールして起動します。
 2. 「デバイス」は選ばなくてかまいません（「No filtering」等のままで問題ありません）。
-3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-trixie-2026.12.29.img.xz` を選びます。
+3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-trixie-2026.12.31.img.xz` を選びます。
 4. 「ストレージを選ぶ」で、書き込む SD カードを選びます。**容量と名前を見て、ほかのディスクを選んでいない事を確認してください。**
 5. 「OS のカスタマイズ（設定を編集する）」が表示されたら **「いいえ」** を選びます（このイメージは初回起動でユーザー名とパスワードを設定するため、Imager の設定は使いません）。
 6. 書き込みと検証（ベリファイ）が終わったら、SD カードを取り出します。
@@ -59,7 +59,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 ```
 lsblk                          # SD カードのデバイス名（例: /dev/sdX）を容量で確認する
-xz -dc pomera-dm250-trixie-2026.12.29.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-trixie-2026.12.31.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### Mac で dd を使う方法
@@ -69,7 +69,7 @@ xz -dc pomera-dm250-trixie-2026.12.29.img.xz | sudo dd of=/dev/sdX bs=4M conv=fs
 ```
 diskutil list                  # SD カードのデバイス名（例: /dev/diskN）を容量で確認する
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-trixie-2026.12.29.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-trixie-2026.12.31.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 
@@ -84,7 +84,7 @@ SD カードを DM250 に挿し、電源を入れます。
    - ユーザー名とパスワード（**初期パスワードは設定されていません**。ここで設定したパスワードだけが有効です。下の「パスワードと root」）
    - Wi-Fi に接続するか（接続する時は nmtui の画面が出ます。下の「既知の問題・注意事項」）
 3. 内蔵メモリ・純正辞書・純正エディタの設定が自動で行われます（6 分ほど）。完了するまで電源を切らないでください。
-4. 終わるとログイン画面になります。ログインした後、`pomera` で純正エディタ、`fdtp` で FDTP、`startx` で XFCE、`fbterm` で日本語対応ターミナルが起動します（`fbterm` の中からは `startx` できません。`exit` で終了してから実行してください）。
+4. 終わるとログイン画面になります。ログインした後、`pomera` で純正エディタ、`fdtp` で FDTP、`startx` で XFCE、`pometerm` で日本語対応ターミナルが起動します（`pometerm` や `fbterm` の中からは `startx` を実行できません。`exit` で終了してから実行してください）。
 
 初回ログインの直後に、USB オーディオ機器のログ（`usb_set_interface failed (-110)`）が画面に出る事があります。音は普通に出ます。
 
@@ -177,7 +177,7 @@ sudo mount -o uid=$(id -u),gid=$(id -g) /mnt/sd
 
 ### コンソールの表示言語
 
-ログインした直後のコンソールでは日本語を表示できないため、表示言語を英語にしています。日本語は `fbterm` 上か、`startx` で起動した XFCE 上で表示されます。日本語の入力（Mozc）は、どちらでも半角/全角キーか Ctrl+Space で切り替えます。
+ログインした直後のコンソールでは日本語を表示できないため、表示言語を英語にしています。日本語は `pometerm` や `fbterm`、または `startx` で起動した XFCE 上で表示されます。日本語入力（Mozc）は、いずれも半角/全角キーか Ctrl+Space で切り替えます。
 
 ### パスワードと root
 
@@ -190,7 +190,7 @@ sudo mount -o uid=$(id -u),gid=$(id -g) /mnt/sd
 - 文章を書く: FDTP、pomera-stock（純正エディタ）、vim、emacs、nkf
 - ネットワーク: NetSurf（ブラウザ）、curl、wget、git、rsync、ssh、cifs-utils（Windows の共有フォルダ）
 - ファイルの圧縮と展開: zip、unzip、unar、lhasa、bzip2
-- ターミナル・CLI ツール: fbterm、tmux、screen、htop、fdclone
+- ターミナル・CLI ツール: pometerm（ポメラ専用。タブ、日本語入力、壁紙に対応。詳細は `man pometerm`）、fbterm、tmux、screen、htop、fdclone
 - XFCE: xfce4-terminal、Thunar、pavucontrol（音量）、blueman（Bluetooth）。ウィンドウの影と半透明の効果は、初期設定でオフです（設定マネージャーの「ウィンドウマネージャー（詳細）」→「コンポジット処理」で変更できます）
 - オーディオ: fluidsynth、alsa-utils
 - ネットワーク MIDI: pomera-rtpmidi（RTP-MIDI の受信。既定はオフ）
@@ -335,7 +335,7 @@ root での ssh のログインはできません（`PermitRootLogin no`）。
 sudo apt update && sudo apt full-upgrade
 ```
 
-- **apt で更新されるのは、Debian のパッケージ、カーネル、U-Boot、FDTP、`pomera-stock`、`px68k-pomera`、`pomera-rtpmidi` です。おまけ（`rmp-jukebox`・`tenmaho2`〜`tenmaho6`）は更新されません。** おまけの最新版を使うには、新しいバージョンのイメージを書き込みます。
+- **apt で更新されるのは、Debian のパッケージ、カーネル、U-Boot、FDTP、`pomera-stock`、`px68k-pomera`、`pomera-rtpmidi`、`pometerm` です。おまけ（`rmp-jukebox`・`tenmaho2`〜`tenmaho6`）は更新されません。** おまけの最新版を使うには、新しいバージョンのイメージを書き込んでください。
 - FDTP は専用の apt リポジトリ（https://yasoteien.github.io/fdtp-apt/ ）から、上のコマンドで更新されます。
 - カーネルと U-Boot は、yasoteien/pomera-kernel の apt リポジトリ（https://yasoteien.github.io/pomera-kernel-apt/ 、署名つき）から、上のコマンドで更新されます。次の起動で新しいカーネルを 1 回だけ試し、正常なら確定します（詳しくは https://github.com/yasoteien/pomera-kernel ）。
 - 更新の途中でバッテリーが切れた時は、次の起動で未完了の設定を修復します。修復できなかった時は、ログインの時に対処方法を案内します。

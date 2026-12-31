@@ -4,6 +4,48 @@
 
 **テスト版です。無保証で、使うのは自己責任です。** キングジム、および ichinomoto 氏が ekesete.net で公開されている DM250 用 Debian 13 イメージとは関係のない、非公式の物です（README の「免責」）。
 
+## [2026.12.31] - 2026-12-31
+
+**ポメラ専用の日本語対応ターミナル `pometerm` を収録し、Debian のパッケージを 2026 年 12 月 31 日時点のものに更新しました。**
+
+### すでに使っている方へ
+
+- **イメージを書き込み直さなくても、apt で更新できます。** 文書や設定はそのまま残ります。`pometerm` は、これまでのイメージには入っていないので、次のコマンドでインストールしてください。
+
+  ```sh
+  sudo apt update && sudo apt full-upgrade
+  sudo apt install pometerm
+  sudo reboot
+  ```
+
+### 追加
+
+- `pometerm` 1.0.2: ポメラ専用の日本語対応ターミナルを収録しました。コンソールで `pometerm` を実行すると起動します。タブで複数の画面を切り替えられ、日本語入力（Mozc）、壁紙、5 段階の文字サイズに対応しています。使い方は `man pometerm` で確認できます。これまでの `fbterm` も引き続き使えます。
+
+### 変更
+
+- `pomera-kernel` 2026.12.30: Wi-Fi の通信中に Bluetooth の音が途切れる問題を軽減しました。カーネル本体は 2026.12.29 と同じです。
+- Debian 13 のパッケージを、セキュリティ修正を含む最新バージョンに更新しました（sudo、wpasupplicant、Emacs など）。
+- ログイン後のコンソールの案内に記載するターミナルを、`fbterm` から `pometerm` に変更しました。
+
+FDTP、`pomera-stock`、`px68k-pomera`、`pomera-torne`、`pomera-rtpmidi`、おまけ（`rmp-jukebox`・`tenmaho2`〜`tenmaho6`）は、2026.12.29 と同じバージョンです。
+
+### 実機で確認したこと
+
+- このイメージと同じ構成の確認用イメージを SD カードに書き込み、起動、初回起動時の自動設定、Wi-Fi の接続、再起動、FDTP の動画再生、`rmp-jukebox` のサンプル曲（動画付き）の再生、`px68k-pomera`・`pometerm`・純正エディタ・XFCE の起動、`apt update` を確認しました。収録した独自のパッケージ 10 個のファイルが、公開用のイメージと同じであることも確認しました。
+
+### 確認していないこと
+
+- 公開用イメージのファイルそのものを SD カードに書き込んでの起動は、確認していません。確認用イメージとの違いは、確認用のユーザーや Wi-Fi の設定などです。
+- ユーザー名、パスワード、Wi-Fi を画面で入力する初期設定は、このバージョンでは実機で確認していません（手順はこれまでと同じです）。
+
+### English
+
+- Added `pometerm` 1.0.2, a terminal made for the Pomera, with tabs, Japanese input (Mozc), wallpapers and five text sizes. Run `pometerm` on the console; see `man pometerm`. `fbterm` is still included. On an existing card, install it with `sudo apt install pometerm`.
+- `pomera-kernel` 2026.12.30: fewer Bluetooth audio dropouts while Wi-Fi is in use.
+- Debian 13 packages updated, including security updates.
+- Checked on a DM250 with a test image of the same contents: boot, the automatic first-boot setup, Wi-Fi, a reboot, FDTP video, the `rmp-jukebox` sample song with video, `px68k-pomera`, `pometerm`, the stock editor, XFCE and `apt update`. The public image file itself has not been booted on a real device.
+
 ## [2026.12.29] - 2026-12-29
 
 **PlayStation 3 用の地上デジタルチューナー「torne（トルネ）」をつなぐと、ポメラでワンセグ放送を見られるようになりました。** 映像はワンセグ（320×180）です。フルセグの視聴と録画には対応していません。torne 本体のほかに、テレビのアンテナ線と、セルフパワー（外部給電）の USB ハブが必要です。使い方は README の「テレビ（ワンセグ）」にあります。

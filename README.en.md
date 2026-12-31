@@ -1,6 +1,6 @@
 # pomera-dm250-image (Debian 13 SD card image for the Pomera DM250)
 
-**📖 Manual (free PDF, about 39 MB, Japanese only): [pomera-dm250-book](https://github.com/yasoteien/pomera-dm250-book/releases/latest)**. It covers SD card setup, writing, MIDI, games and the kernel.
+**📖 Manual (free PDF, about 55 MB, Japanese only): [pomera-dm250-book](https://github.com/yasoteien/pomera-dm250-book/releases/latest)**. It covers SD card setup, writing, MIDI, games and the kernel.
 
 An SD card image that runs Debian 13 (trixie) on the King Jim Pomera DM250 (Japanese model). Write it to an SD card, insert the card, and power on.
 
@@ -12,7 +12,7 @@ The Japanese README ([README.md](README.md)) is the authoritative version.
 - By default, nothing is written to the internal memory (eMMC); only when you make it read-write is the documents area written to (see "Making the internal documents read-write" below). Remove the SD card and the DM250 boots its stock software.
 - This is a test release. Read the disclaimer below first.
 
-Version: 2026.12.29 (Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.29 )
+Version: 2026.12.31 (Release: https://github.com/yasoteien/pomera-dm250-image/releases/tag/v2026.12.31 )
 
 Booting and the main features were checked on a DM250 with a test image (see [CHANGELOG.md](CHANGELOG.md) for what was checked).
 
@@ -26,21 +26,21 @@ Booting and the main features were checked on a DM250 with a test image (see [CH
 
 - **A microSD card of 8 GB or larger** (a 4 GB card is too small). Writing the image erases the whole card.
 - A PC that can write SD cards (Windows, macOS, or Linux).
-- `pomera-dm250-trixie-2026.12.29.img.xz` and `SHA256SUMS` from the Release.
+- `pomera-dm250-trixie-2026.12.31.img.xz` and `SHA256SUMS` from the Release.
 
 ## Verify the download (sha256)
 
 `SHA256SUMS` has two lines: the `.img.xz` you download and the `.img` inside it. Make sure the hash of your `.img.xz` matches the `.img.xz` line.
 
-- Windows (PowerShell): `Get-FileHash .\pomera-dm250-trixie-2026.12.29.img.xz -Algorithm SHA256`
+- Windows (PowerShell): `Get-FileHash .\pomera-dm250-trixie-2026.12.31.img.xz -Algorithm SHA256`
 - macOS: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 (`--ignore-missing` skips the `.img` line, since you do not have that file.) The values for this version:
 
 ```
-878202c39e0c3385c68dfd195ac8a5c6b27a3640d299de6c6d76f044e02df06c  pomera-dm250-trixie-2026.12.29.img.xz
-2d127581ab189b4cc8350ce4428f8e4e71fa5145287db646e05d83fb64ab717c  pomera-dm250-trixie-2026.12.29.img
+39ebf8bdfdea44a4ad6bca8a32cff6ad22269e9938b91e38bea158095738bc2c  pomera-dm250-trixie-2026.12.31.img.xz
+0b13c13424fbefb9384d50719a0bde10053359dc5685a9b75cd97c15d8e91e54  pomera-dm250-trixie-2026.12.31.img
 ```
 
 ## Writing the SD card
@@ -51,7 +51,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 1. Install and open Raspberry Pi Imager.
 2. You do not need to choose a device ("No filtering" is fine).
-3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-trixie-2026.12.29.img.xz`.
+3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-trixie-2026.12.31.img.xz`.
 4. Under "Choose storage", pick the SD card. **Check the size and name so that you do not pick another disk.**
 5. If asked about OS customisation, answer **"No"** (this image asks for a user name and password on its first boot).
 6. When writing and verifying are done, eject the card.
@@ -60,7 +60,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 ```
 lsblk                          # find the SD card (e.g. /dev/sdX) by its size
-xz -dc pomera-dm250-trixie-2026.12.29.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-trixie-2026.12.31.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### macOS with dd
@@ -70,7 +70,7 @@ Install `xz` with Homebrew or similar (`brew install xz`).
 ```
 diskutil list                  # find the SD card (e.g. /dev/diskN) by its size
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-trixie-2026.12.29.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-trixie-2026.12.31.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 
@@ -85,7 +85,7 @@ Insert the card into the DM250 and power on.
    - a user name and password (**there is no shared default password**; only the one you set here works; see "Password and root" below),
    - whether to connect to Wi-Fi (nmtui opens; see "Known issues").
 3. The internal memory, the stock dictionaries and the stock editor are set up automatically (about 6 minutes). Do not power off until it finishes.
-4. Then the login prompt appears. After logging in, `pomera` opens the stock editor, `fdtp` starts FDTP, `startx` starts XFCE, and `fbterm` starts the Japanese terminal (`startx` does not work inside `fbterm`; `exit` it first).
+4. Then the login prompt appears. After logging in, `pomera` opens the stock editor, `fdtp` starts FDTP, `startx` starts XFCE, and `pometerm` starts the Japanese terminal (`startx` does not work inside `fbterm`; `exit` it first).
 
 Right after the first login, a USB audio message (`usb_set_interface failed (-110)`) may appear on the screen. Sound still works.
 
@@ -178,7 +178,7 @@ When done, unmount it with `sudo umount /mnt/sd`, and power off before removing 
 
 ### Console language
 
-Right after logging in, the console cannot show Japanese, so messages are in English. Japanese is shown inside `fbterm` and in XFCE started with `startx`. In both, Hankaku/Zenkaku or Ctrl+Space toggles Japanese input (Mozc).
+Right after logging in, the console cannot show Japanese, so messages are in English. Japanese is shown inside `pometerm` or `fbterm` and in XFCE started with `startx`. In both, Hankaku/Zenkaku or Ctrl+Space toggles Japanese input (Mozc).
 
 ### Password and root
 
@@ -191,7 +191,7 @@ Right after logging in, the console cannot show Japanese, so messages are in Eng
 - Writing: FDTP, vim, emacs, nkf
 - Network: NetSurf (browser), curl, wget, git, rsync, ssh, cifs-utils (Windows shares)
 - Archives: zip, unzip, unar, lhasa, bzip2
-- Terminal and CLI tools: fbterm, tmux, screen, htop, fdclone
+- Terminal and CLI tools: pometerm (made for the Pomera, with tabs, Japanese input and wallpapers; see `man pometerm`), fbterm, tmux, screen, htop, fdclone
 - XFCE: xfce4-terminal, Thunar, pavucontrol (volume), blueman (Bluetooth)
 - Audio: fluidsynth, alsa-utils
 - Emulator: px68k-pomera (X68000)
@@ -270,7 +270,7 @@ Logging in as root over ssh is not allowed (`PermitRootLogin no`).
 sudo apt update && sudo apt full-upgrade
 ```
 
-- **apt updates the Debian packages, the kernel, FDTP, `pomera-stock`, `px68k-pomera` and `pomera-rtpmidi`. The extras (`rmp-jukebox` and `tenmaho2` to `tenmaho6`) are not updated:** they come with a new image.
+- **apt updates the Debian packages, the kernel, FDTP, `pomera-stock`, `px68k-pomera`, `pomera-rtpmidi` and `pometerm`. The extras (`rmp-jukebox` and `tenmaho2` to `tenmaho6`) are not updated:** they come with a new image.
 - FDTP is updated by this as well, from its own apt repository (https://yasoteien.github.io/fdtp-apt/).
 - The kernel and U-Boot are updated by this from the signed apt repository of yasoteien/pomera-kernel (https://yasoteien.github.io/pomera-kernel-apt/). A new kernel is tried once on the next boot and kept if it boots normally (see https://github.com/yasoteien/pomera-kernel).
 - If the battery runs out during an update, the next boot finishes the pending package setup. If that fails, a notice at login shows how to fix it.
