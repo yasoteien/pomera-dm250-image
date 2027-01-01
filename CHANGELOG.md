@@ -16,7 +16,7 @@
   sudo apt update && sudo apt full-upgrade
   ```
 
-- **2027 年のうちに、一度は更新してください。** 2028 年 1 月 1 日からは RSA 4096 の鍵だけで署名する予定です。2027 年のうちに更新していないと、2028 年からは `apt update` が署名エラーで失敗します。公開鍵は更新時に自動で置き換わるので、手動で削除しないでください。
+- **2027 年のうちに、一度は更新してください。** 2028 年 1 月 1 日からは RSA 4096 の鍵だけで署名する予定です。2027 年のうちに更新していないと、2028 年からは `apt update` が署名エラーで失敗します。この移行は、カーネルや FDTP などを配布しているリポジトリの鍵（`pomera-archive-keyring`）の話で、更新時に自動で切り替わります。Debian プロジェクトの鍵（`debian-archive-keyring`）は対象外です。どちらの鍵も、手動で削除しないでください。
 - `rmp-jukebox` は apt では更新されません。1.7.1 を使うには、文書や設定をバックアップしてから、このイメージを書き込み直してください。
 
 ### 変更
@@ -44,7 +44,7 @@
 
 ### English
 
-- The signing key of the apt repositories changed from Ed25519 to RSA 4096, because NIST no longer allows new signatures with Ed25519 after 2027. This image holds only the RSA 4096 public key. On an existing card, run `sudo apt update && sudo apt full-upgrade` at least once during 2027; do not remove keys by hand.
+- The signing key of the apt repositories changed from Ed25519 to RSA 4096, because NIST no longer allows new signatures with Ed25519 after 2027. This image holds only the RSA 4096 public key. On an existing card, run `sudo apt update && sudo apt full-upgrade` at least once during 2027; this is about the key of our repositories (`pomera-archive-keyring`), not Debian's own keys (`debian-archive-keyring`); do not remove either by hand.
 - `rmp-jukebox` 1.7.1: fixed XG songs playing drums as piano on FluidSynth. It is only in the image (apt does not update it).
 - `pomera-rtpmidi` 1.0.1: less delay when receiving over the network. FDTP 1.24 and `pomera-kernel` 2027.01.01 support the new key; the kernel itself is the same as in 2026.12.29.
 - Debian 13 packages are as of January 1, 2027 (only `linux-libc-dev` changed since the previous image).
