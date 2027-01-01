@@ -4,6 +4,52 @@
 
 **テスト版です。無保証で、使うのは自己責任です。** キングジム、および ichinomoto 氏が ekesete.net で公開されている DM250 用 Debian 13 イメージとは関係のない、非公式の物です（README の「免責」）。
 
+## [2027.01.01] - 2027-01-01
+
+**apt リポジトリの署名鍵を RSA 4096 へ移行しました。** あわせて、`rmp-jukebox` のドラムの不具合を修正しました。
+
+### すでに使っている方へ
+
+- **イメージを書き込み直さなくても、apt で更新できます。** 文書や設定はそのまま残ります。再起動は不要です（カーネルが更新される場合を除きます）。
+
+  ```sh
+  sudo apt update && sudo apt full-upgrade
+  ```
+
+- **2027 年のうちに、一度は更新してください。** 2028 年 1 月 1 日からは RSA 4096 の鍵だけで署名する予定です。2027 年のうちに更新していないと、2028 年からは `apt update` が署名エラーで失敗します。公開鍵は更新時に自動で置き換わるので、手動で削除しないでください。
+- `rmp-jukebox` は apt では更新されません。1.7.1 を使うには、文書や設定をバックアップしてから、このイメージを書き込み直してください。
+
+### 変更
+
+- apt リポジトリの署名鍵を Ed25519 から RSA 4096 へ移行しました。米国の標準化機関 NIST が、2028 年以降は Ed25519 による新規の署名を認めない方針を示したためです。このイメージと、apt で更新した環境には、RSA 4096 の公開鍵だけが入ります。まだ更新していない環境のために、2027 年 12 月 31 日までは Ed25519 の鍵でも並行して署名します。移行の予定は [pomera-kernel の README](https://github.com/yasoteien/pomera-kernel#readme) の「apt リポジトリの署名の鍵」を参照してください。
+- `pomera-kernel` 2027.01.01: 新しい公開鍵のパッケージ `pomera-archive-keyring` を追加しました。カーネル本体は 2026.12.29 と同じです。
+- FDTP 1.24: 新しい公開鍵に対応しました。機能は 1.23 と同じです。
+- `pomera-rtpmidi` 1.0.1: ネットワーク経由で受信するときの音の遅延を低減しました。
+- Debian 13 のパッケージは、2027 年 1 月 1 日時点のものです（前回のイメージからの更新は `linux-libc-dev` だけです）。
+
+`pomera-stock`、`px68k-pomera`、`pomera-torne`、`pometerm`、ゲーム（`tenmaho2`〜`tenmaho6`）は、前回のイメージ（2026.12.31）と同じバージョンです。
+
+### 修正
+
+- `rmp-jukebox` 1.7.1: FluidSynth で XG 対応の曲を再生すると、ドラムがピアノの音になることがある問題を修正しました。
+
+### 実機で確認したこと
+
+- このイメージと同じ構成の確認用イメージを SD カードに書き込み、起動、初回起動時の自動設定、Wi-Fi の接続、再起動、RSA 4096 の公開鍵だけでの `apt update`、FDTP の動画再生、`rmp-jukebox` のサンプル曲（動画付き）の再生、`px68k-pomera`・純正エディタ・XFCE の起動と終了を確認しました。
+
+### 確認していないこと
+
+- 公開用イメージのファイルそのものを SD カードに書き込んでの起動は、確認していません。確認用イメージとの違いは、確認用のユーザーや Wi-Fi の設定などです。
+- `rmp-jukebox` 1.7.1 で修正した XG 対応の曲のドラムは、データ上で確認しました。音を聴いての確認はしていません。
+
+### English
+
+- The signing key of the apt repositories changed from Ed25519 to RSA 4096, because NIST no longer allows new signatures with Ed25519 after 2027. This image holds only the RSA 4096 public key. On an existing card, run `sudo apt update && sudo apt full-upgrade` at least once during 2027; do not remove keys by hand.
+- `rmp-jukebox` 1.7.1: fixed XG songs playing drums as piano on FluidSynth. It is only in the image (apt does not update it).
+- `pomera-rtpmidi` 1.0.1: less delay when receiving over the network. FDTP 1.24 and `pomera-kernel` 2027.01.01 support the new key; the kernel itself is the same as in 2026.12.29.
+- Debian 13 packages are as of January 1, 2027 (only `linux-libc-dev` changed since the previous image).
+- Checked on a DM250 with a test image of the same contents: boot, the automatic first-boot setup, Wi-Fi, a reboot, `apt update` with only the RSA 4096 public key, FDTP video, the `rmp-jukebox` sample song with video, `px68k-pomera`, the stock editor and XFCE. The public image file itself has not been booted on a real device.
+
 ## [2026.12.31] - 2026-12-31
 
 **ポメラ専用の日本語対応ターミナル `pometerm` を収録し、Debian のパッケージを 2026 年 12 月 31 日時点のものに更新しました。**
